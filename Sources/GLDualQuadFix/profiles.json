@@ -1,0 +1,30 @@
+{
+  "images": [
+    {
+      "name": "Metal",
+      "path": "/System/Library/Extensions/AMDRadeonX5000MTLDriver.bundle/Contents/MacOS/AMDRadeonX5000MTLDriver",
+      "macho_uuid": "f3bbb839608e3f2fbd5f758d595245bb",
+      "reference_address": "0x7ffb10c4e000",
+      "shared_offset": "0x310c4e000",
+      "header_size": 4136,
+      "segment_count": 4,
+      "section_count": 31,
+      "masked_metadata_bytes": 440,
+      "canonical_header_sha256": "48de8d606399dc65fbc26be06d3e60ffc214ded3b5aa8bc340c82e2af2f17036"
+    },
+    {
+      "name": "Video",
+      "path": "/System/Library/Extensions/AMDRadeonVADriver2.bundle/Contents/MacOS/AMDRadeonVADriver2",
+      "macho_uuid": "8d3ba61e7bc73bdfadb3a7866360b6de",
+      "reference_address": "0x7ffb10afe000",
+      "shared_offset": "0x310afe000",
+      "header_size": 2408,
+      "segment_count": 4,
+      "section_count": 13,
+      "masked_metadata_bytes": 228,
+      "canonical_header_sha256": "3d4ac6729b26724956bd4807a3b6b598f8f3df31d0aecc190da6ec239bbe4300"
+    }
+  ],
+  "automatic_scope": "Same Mach-O identity and canonical ABI/section geometry; dyld cache filename, image VM base and file placement may vary. Code pages remain complete canonical 4KB matches.",
+  "payloads_disjoint_from_metadata": true
+}

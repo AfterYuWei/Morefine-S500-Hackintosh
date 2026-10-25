@@ -1,75 +1,89 @@
 {
-  "status": "CORE_LOADED_AND_GLOBAL_PAGES_PATCHED",
-  "date": "2026-10-18",
-  "target": {
-    "machine": "Morefine S500+ / Ryzen 7 5825U",
-    "GPU": "1002:15e7",
-    "macOS": "26.7.1 / 25G241",
+  "date": "2026-10-25",
+  "state": "RUNTIME_CACHE_INITIAL_ACCEPTANCE_PASSED",
+  "system": {
+    "macOS": "26.7.1",
+    "build": "25G241",
     "Darwin": "25.6.0",
-    "OpenCore": "1.0.8 RELEASE"
+    "gpu": "single 1002:15e7"
   },
   "configuration": {
-    "EFI_files": 106,
+    "EFI_files": 108,
     "active_kexts": 18,
     "SSDTs": 3,
     "UEFI_drivers": 3,
-    "Kernel_Patch_rows": 15,
-    "identity": "SystemSerialNumber, MLB and SystemUUID blank; ROM zeroed."
+    "kernel_patch_rows": 15,
+    "public_identity": "SystemSerialNumber, MLB and SystemUUID empty; ROM zero.",
+    "PVE_machine_specific_entry": "omitted from public config; configure per target disk"
   },
   "NootedRed": {
     "version": "0.9.0",
-    "local_revision": "Clean-Tahoe-Core-1",
-    "UUID": "B8E0B4EC-B98B-37D2-945A-63020BC41A88",
-    "signed_binary_sha256": "fc87a5fcda52f4ca2f94fcff114a6ac4d5e6653a36655183aa54d4bbc47d88c9",
-    "CXX_units": 25,
-    "constructor_first": "KernelVersion initialization"
+    "local_revision": "Clean-Tahoe-Core-1+VCNEncodeTrial-1",
+    "uuid": "1FBDC783-D4DC-3964-ACBA-053BE23ED69D",
+    "sha256": "6b0a3b00579eab513921ab7b3414d80ea5c51666385a0396b3e4df593a35eb21"
   },
   "GLDualQuadFix": {
-    "version": "0.2.0",
-    "UUID": "928B989C-8066-333E-95D5-56506FCE1C21",
-    "signed_binary_sha256": "024eac9305b4f78254e55ccef38b469ada767406511947dd362d09a0eda0052d",
-    "coverage": "one GL page and two Metal pages, exact whole-page validation; no process-name filter"
+    "version": "0.3.4",
+    "uuid": "385B87F1-45EF-37C6-AD19-A5341E7A1AF0",
+    "sha256": "3a48593fdcec2915db618bc889034d61a36f3c19fa615035f9c9f453deee266c",
+    "features": [
+      "native synchronization",
+      "ComputeScratch",
+      "SubmitGuard",
+      "signed-page runtime cache layout adaptation",
+      "existing GL and VCN21"
+    ]
   },
   "runtime": {
-    "boot_time": "2026-10-18T11:54:31+08:00",
-    "checked_at": "2026-10-18T11:55:30+08:00",
-    "status": "CLEAN_CORE_AND_GLOBAL_PATCHED",
-    "NootedRed_UUID_matches": true,
-    "GLDualQuadFix_UUID_matches": true,
-    "GL": "PATCHED",
-    "Metal_pages": [
-      "PATCHED",
-      "PATCHED"
-    ],
-    "application_feedback": {
-      "previous_core_combination": "QQ and Codex normal",
-      "current_core_application_retest": "pending"
+    "boot_date": "2026-10-25",
+    "expected_loaded_UUIDs": true,
+    "GL_patched": true,
+    "cache_template_pages": 16,
+    "SubmitGuard_branch_and_RX": true,
+    "driver_written_bitmaps": {
+      "image_proofs": 3,
+      "Metal_applied": 62,
+      "video_applied": 1023
     },
-    "long_term_stability": "not verified"
+    "runtime_adapter_executed": true,
+    "small_compute_outputs": 64,
+    "compute_mismatches": 0,
+    "command_buffers": 1,
+    "user_app_feedback": {
+      "QQ_Codex": "normal",
+      "Netease_original_playlist": "normal",
+      "Edge_original_video": "normal"
+    },
+    "specific_user_test_duration_recorded": false,
+    "selected_kernel_signature_GPU_log_matches": 0,
+    "corresponding_new_diagnostic_reports": 0
   },
   "validation": {
-    "build": "PASS, 25 C++ units",
-    "changed_unit_static_analysis": "PASS, zero findings",
-    "constructor_audit": "PASS",
-    "compute_bridge_CPU_regression": "PASS, retained actual bridge code and failure paths",
-    "clean_core_source_archive_rebuild": "byte-identical signed binary",
-    "public_global_source_rebuild": "byte-identical signed binary",
-    "active_page_generator": "byte-identical header",
-    "install_and_rollback_rehearsal": "PASS, all 106 baseline files restored in isolated copies",
-    "local_readback": "PASS",
-    "clean_core_and_global_signature_verification": "PASS, local ad-hoc signatures",
+    "callback_tests_per_mode": 133213,
+    "parallel_callbacks_per_mode": 512,
+    "modes": [
+      "normal",
+      "UBSan"
+    ],
+    "cache_resolver_cases": 174,
+    "cache_inventory_cases": 22,
+    "install_rollback_and_four_write_failures": true,
+    "source_rebuild": "entire signed NootedRed and GLDualQuadFix bundles byte-identical",
     "ocvalidate": "PASS, OpenCore 1.0.8"
   },
+  "limits": [
+    "Only this real OS/cache was runtime-tested; relocated layouts are synthetic tests.",
+    "Same image identities, canonical section ABI and complete code pages required; unknown implementations rejected.",
+    "Actual scratch allocation and unused-tail writes were not instrumented in real applications.",
+    "Sleep/wake, DRM, other applications and long-term stability unverified.",
+    "VCN remains a trial; short encoder/pixel tests do not establish sustained performance or resolve UU HEVC extra waiting."
+  ],
   "publication": {
     "format": "EFI directory",
     "identity_redacted": true,
-    "private_backups_or_raw_diagnostics_published": false,
-    "integrity_manifest": "EFI-SHA256.txt"
-  },
-  "limits": [
-    "Current core application regression and sustained load checks pending.",
-    "Sensor accuracy, power savings, sleep/wake, video codecs, DRM and Continuity not verified.",
-    "No new standalone native driver-file vtable audit; current OS stores that executable in a kernel collection.",
-    "ASan failed in libpthread before main and is not counted as passed."
-  ]
+    "private_PVE_path_omitted": true,
+    "private_backups_raw_reports_and_machine_installers_published": false,
+    "integrity_manifest": "EFI-SHA256.txt",
+    "source_snapshot": "Verified deployed 0.3.4 snapshot; publication config identity/PVE redaction itself is not a new boot test."
+  }
 }

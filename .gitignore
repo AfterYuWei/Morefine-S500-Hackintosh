@@ -21,3 +21,9 @@ config.private.plist
 *.pem
 *credential*
 *token*
+
+Sources/NootedRed-Current/
+Sources/GLDualQuadFix/Package/
+Sources/GLDualQuadFix/callback_test.cpp
+Sources/GLDualQuadFix/callbacks-*
+Sources/Cache-Match/build/

@@ -1,0 +1,29 @@
+
+#include <cassert>
+#include <cstdio>
+#include <cstring>
+#include <cstdint>
+#include <mutex>
+#include <atomic>
+#include <thread>
+#include "trial_page_guard.hpp"
+#include "submit_data.hpp"
+#include "runtime_cache.hpp"
+using UInt32=uint32_t;using mach_vm_address_t=uintptr_t;using memory_object_t=void*;using memory_object_offset_t=uint64_t;
+struct Vnode {unsigned vid;};using vnode_t=Vnode*;constexpr int KERN_SUCCESS=0;
+struct IOSimpleLock {std::mutex lock;};
+static void IOSimpleLockLock(IOSimpleLock* p){p->lock.lock();}
+static void IOSimpleLockUnlock(IOSimpleLock* p){p->lock.unlock();}
+static uint32_t vnode_vid(vnode_t p){return p->vid;}
+static thread_local const char* currentPath;
+static int vn_getpath(vnode_t,char* path,int* length){const auto n=strlen(currentPath)+1;if(n>static_cast<unsigned>(*length))return 1;memcpy(path,currentPath,n);*length=static_cast<int>(n);return 0;}
+static thread_local bool writeFailure=false,restoreFailure=false;
+static std::mutex writeLock;
+namespace KernelPatcher {static int kernelWriteLock;}
+namespace MachInfo {static int setKernelWriting(bool enable,int){if(enable){if(writeFailure)return 1;writeLock.lock();return 0;}writeLock.unlock();return restoreFailure?2:0;}}
+#define SYSLOG(...) ((void)0)
+static std::atomic<unsigned> copies{0};static void lilu_os_memcpy(void* d,const void* s,size_t n){assert(n<=4096);++copies;memcpy(d,s,n);}
+static thread_local int nativeV=1,nativeT=0,nativeN=0;
+static std::atomic<unsigned> calls{0};
+static void original(vnode_t,memory_object_t,memory_object_offset_t,const void*,int* v,int* t,int* n){++calls;if(v)*v=nativeV;if(t)*t=nativeT;if(n)*n=nativeN;}
+struct OSNumber { uint64_t value=0; void setValue(uint64_t v){value=v;} };

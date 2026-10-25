@@ -41,9 +41,9 @@
   },
   {
     "repository": "https://github.com/lshbluesky/IntelBluetoothFirmware",
-    "tag": "v2.5.1",
-    "url": "https://github.com/lshbluesky/IntelBluetoothFirmware/releases/download/v2.5.1/IntelBluetooth-2.5.1-RELEASE.zip",
-    "sha256": "0e58a31993657ee2227fd548dff6d0cdf38bc9e4cb1495816e148c8d6ab43e5c",
+    "tag": "v2.5.2",
+    "url": "https://github.com/lshbluesky/IntelBluetoothFirmware/releases/download/v2.5.2/IntelBluetooth-2.5.2-RELEASE.zip",
+    "sha256": "c26140b2091e7b41aab5e5fbdd322112908efc509f9fde3d71d4e3f91396b991",
     "upstream_digest_verified": true,
     "signature": "release kexts unsigned; not recorded as a signature pass"
   }

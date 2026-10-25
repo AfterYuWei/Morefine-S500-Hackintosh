@@ -2,6 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>BuildMachineOSBuild</key>
+	<string>25G241</string>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleExecutable</key>
@@ -24,6 +26,10 @@
 	</array>
 	<key>CFBundleVersion</key>
 	<string>0.9.0</string>
+	<key>DTCompiler</key>
+	<string>Apple clang 17.0.0 (manual build)</string>
+	<key>DTSDKName</key>
+	<string>macosx15.5</string>
 	<key>IOKitPersonalities</key>
 	<dict>
 		<key>org.ChefKiss.NootedRed</key>
@@ -44,6 +50,12 @@
 	</dict>
 	<key>LSMinimumSystemVersion</key>
 	<string>10.14</string>
+	<key>NRedLocalBaseCommit</key>
+	<string>1983f326ebedda9e5596ee6e8ba47af52420ec11</string>
+	<key>NRedLocalBuild</key>
+	<string>Clean-Tahoe-Core-1</string>
+	<key>NRedLocalSourceChanges</key>
+	<string>Removed retired per-process Metal/Scratch/signing authorization and disabled VCN experiments; kept baseline GPU support and compute slot correction.</string>
 	<key>NSHumanReadableCopyright</key>
 	<string>Copyright © 2022-2025 ChefKiss. Licensed under the Thou Shalt Not Profit License version 1.5. See https://github.com/ChefKissInc/NootedRed/LICENSE for details.</string>
 	<key>OSBundleCompatibleVersion</key>
@@ -69,19 +81,19 @@
 	</dict>
 	<key>OSBundleRequired</key>
 	<string>Safe Boot</string>
-	<key>BuildMachineOSBuild</key>
-	<string>25G241</string>
-	<key>DTCompiler</key>
-	<string>Apple clang 17.0.0 (manual build)</string>
-	<key>DTSDKName</key>
-	<string>macosx15.5</string>
-	<key>NRedLocalBaseCommit</key>
-	<string>1983f326ebedda9e5596ee6e8ba47af52420ec11</string>
-	<key>NRedLocalBuild</key>
-	<string>Clean-Tahoe-Core-1</string>
-	<key>NRedLocalSourceChanges</key>
-	<string>Removed retired per-process Metal/Scratch/signing authorization and disabled VCN experiments; kept baseline GPU support and compute slot correction.</string>
+	<key>XianBuildRevision</key>
+	<string>Clean-Tahoe-Core-1+VCNEncodeTrial-1</string>
 	<key>XianCleanRevision</key>
 	<integer>1</integer>
+	<key>XianVCNEncodeTrialRevision</key>
+	<integer>1</integer>
+	<key>XianVCNTrialArgument</key>
+	<string>-XianVCNEncodeTrial</string>
+	<key>XianVideoCapsChange</key>
+	<string>Remove IOGVACodec and IOGVAHEVCDecode declarations; engines remain disabled; software fallback candidate</string>
+	<key>XianVideoCapsRevision</key>
+	<integer>1</integer>
+	<key>XianVideoCapsScope</key>
+	<string>0x15E71002 0x164C1002 0x16381002 0x16361002</string>
 </dict>
 </plist>

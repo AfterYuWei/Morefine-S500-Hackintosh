@@ -403,7 +403,7 @@
 				<key>BundlePath</key>
 				<string>NootedRed-Tahoe.kext</string>
 				<key>Comment</key>
-				<string>NootedRed 0.9.0 Clean Core 1; retired per-process Metal/VCN modules removed</string>
+				<string>NootedRed 0.9.0 Clean Core + VCN Encode Trial 1; experimental</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
@@ -421,7 +421,7 @@
 				<key>BundlePath</key>
 				<string>GLDualQuadFix.kext</string>
 				<key>Comment</key>
-				<string>Local exact-page GL+Metal candidate 0.2.0, all apps, single 15e7</string>
+				<string>GLDualQuadFix 0.3.4; runtime cache layout adapter; signed pages + SubmitGuard/Scratch/VCN21</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
@@ -529,7 +529,7 @@
 				<key>BundlePath</key>
 				<string>IntelBluetoothFirmware.kext</string>
 				<key>Comment</key>
-				<string>IntelBluetoothFirmware.kext 2.5.1 RELEASE; AX200 Tahoe test</string>
+				<string>IntelBluetoothFirmware.kext 2.5.2 RELEASE; AX200 Tahoe BLE connection fix</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
@@ -547,7 +547,7 @@
 				<key>BundlePath</key>
 				<string>IntelBTPatcher.kext</string>
 				<key>Comment</key>
-				<string>IntelBTPatcher.kext 2.5.1 RELEASE; AX200 Tahoe test</string>
+				<string>IntelBTPatcher.kext 2.5.2 RELEASE; AX200 Tahoe BLE connection fix</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
@@ -1249,9 +1249,9 @@
 			<key>ShowPicker</key>
 			<true/>
 			<key>TakeoffDelay</key>
-			<integer>0</integer>
+			<integer>500000</integer>
 			<key>Timeout</key>
-			<integer>30</integer>
+			<integer>5</integer>
 		</dict>
 		<key>Debug</key>
 		<dict>
@@ -1364,7 +1364,7 @@
 				AAAAAAAAAAAAAAAAAAA=
 				</data>
 				<key>boot-args</key>
-				<string>-no_compat_check revpatch=cpuname,sbvmm -amfipassbeta</string>
+				<string>-no_compat_check revpatch=cpuname,sbvmm -amfipassbeta -XianVCNEncodeTrial</string>
 				<key>csr-active-config</key>
 				<data>
 				AAAAAA==

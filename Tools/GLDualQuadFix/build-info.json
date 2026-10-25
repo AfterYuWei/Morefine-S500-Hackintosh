@@ -1,0 +1,11 @@
+{
+  "gl": {
+    "uuid": "385B87F1-45EF-37C6-AD19-A5341E7A1AF0",
+    "sha256": "3a48593fdcec2915db618bc889034d61a36f3c19fa615035f9c9f453deee266c"
+  },
+  "core": {
+    "uuid": "1FBDC783-D4DC-3964-ACBA-053BE23ED69D",
+    "sha256": "6b0a3b00579eab513921ab7b3414d80ea5c51666385a0396b3e4df593a35eb21"
+  },
+  "version": "0.3.4"
+}

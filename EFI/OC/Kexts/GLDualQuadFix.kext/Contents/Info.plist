@@ -15,9 +15,9 @@
 	<key>CFBundlePackageType</key>
 	<string>KEXT</string>
 	<key>CFBundleShortVersionString</key>
-	<string>0.2.0</string>
+	<string>0.3.4</string>
 	<key>CFBundleVersion</key>
-	<string>0.2.0</string>
+	<string>0.3.4</string>
 	<key>IOKitPersonalities</key>
 	<dict>
 		<key>local.xian.GLDualQuadFix</key>
@@ -35,8 +35,18 @@
 			<key>XianApplicationFilter</key>
 			<string>none</string>
 			<key>XianCandidateRevision</key>
-			<integer>3</integer>
+			<integer>9</integer>
+			<key>XianComputeScratchRevision</key>
+			<integer>1</integer>
 			<key>XianMetalGlobalRevision</key>
+			<integer>1</integer>
+			<key>XianNativeSyncRevision</key>
+			<integer>1</integer>
+			<key>XianRuntimeCacheAdapterRevision</key>
+			<integer>1</integer>
+			<key>XianSubmitGuardRevision</key>
+			<integer>1</integer>
+			<key>XianVCNTrialRevision</key>
 			<integer>1</integer>
 		</dict>
 	</dict>

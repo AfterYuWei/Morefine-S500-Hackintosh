@@ -1,4 +1,7 @@
-#!/bin/sh
-set -eu
-PACK=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-exec /usr/bin/python3 "$PACK/check_current.py"
+#!/bin/zsh
+cd -- "${0:A:h}" || exit 1
+/usr/bin/python3 check_current.py
+status_code=$?
+echo "\n按回车关闭窗口"
+read -r
+exit "$status_code"

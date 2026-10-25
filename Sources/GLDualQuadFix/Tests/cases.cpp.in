@@ -1,0 +1,82 @@
+
+#include <array>
+static Vnode one{11},two{12};static IOSimpleLock lockObject;
+static unsigned cases=0;static OSNumber stats[3];
+static void reset(){submitLock=&lockObject;runtimeState={};proofMask=metalMask=videoMask=0;proofNumber=&stats[0];metalNumber=&stats[1];videoNumber=&stats[2];for(auto& n:stats)n.value=0;metalEnabled=true;vcnEnabled=true;nativeV=1;nativeT=0;nativeN=0;writeFailure=restoreFailure=false;copies=0;originalValidatePage=reinterpret_cast<uintptr_t>(original);}
+static void q(unsigned char* p,uint64_t v){memcpy(p,&v,8);}
+static void w(unsigned char* p,uint32_t v){memcpy(p,&v,4);}
+static uint64_t headerOffset(unsigned group){auto& p=RuntimeCacheData::Images[group];for(unsigned i=0;i<p.segmentCount;++i)if(p.segments[i].text)return RuntimeCache::wide(p.header+p.segments[i].offset+40);assert(false);return 0;}
+static std::array<unsigned char,4096> header(unsigned group,uint64_t fileShift=0,uint64_t vmShift=0){
+ auto& p=RuntimeCacheData::Images[group];std::array<unsigned char,4096> out{};memcpy(out.data(),p.header,4096);
+ for(unsigned i=0;i<p.segmentCount;++i){auto s=p.segments[i];q(out.data()+s.offset+24,RuntimeCache::wide(out.data()+s.offset+24)+vmShift);if(s.text)q(out.data()+s.offset+40,RuntimeCache::wide(out.data()+s.offset+40)+fileShift);}
+ for(unsigned i=0;i<p.sectionCount;++i){auto s=p.sections[i];q(out.data()+s.offset+32,RuntimeCache::wide(out.data()+s.offset+32)+vmShift);
+  bool text=false;for(unsigned j=0;j<p.segmentCount;++j)if(p.segments[j].offset==s.segment)text=p.segments[j].text;
+  if(text && RuntimeCache::word(out.data()+s.offset+48))w(out.data()+s.offset+48,RuntimeCache::word(out.data()+s.offset+48)+fileShift);}
+ return out;
+}
+static void call(Vnode* node,uint64_t offset,unsigned char* data,const char* path="/System/Volumes/Preboot/Cryptexes/OS/System/Library/dyld/dyld_shared_cache_x86_64h.12"){
+ currentPath=path;int v=-1,t=-1,n=-1;const auto before=calls.load();validatePage(node,nullptr,offset,data,&v,&t,&n);assert(calls.load()==before+1);assert(v==nativeV&&t==nativeT&&n==nativeN);++cases;
+}
+static bool page(unsigned group,unsigned index,uint64_t shift=0,Vnode* node=&one){
+ const auto& e=(group?VCNPageData::Entries:GlobalPageData::Entries)[index];std::array<unsigned char,4096> data{};memcpy(data.data(),e.original,4096);
+ call(node,e.fileOffset+shift,data.data());return memcmp(data.data(),e.patched,4096)==0;
+}
+static void proof(unsigned group,uint64_t shift=0,uint64_t vm=0,Vnode* node=&one){auto h=header(group,shift,vm);call(node,headerOffset(group)+shift,h.data());}
+int main(){
+ // Current cache: the runtime path covers all 16 cache templates; GL remains independent.
+ reset();assert(!page(0,2));proof(0);assert(!page(0,4));assert(page(0,5));assert(page(0,4));for(unsigned i:{1U,2U,3U})assert(page(0,i));
+ proof(1);for(unsigned i=1;i<VCNPageData::Count;++i)assert(page(1,i));
+ assert(proofNumber->value==3 && metalNumber->value==0x3e && videoNumber->value==0x3ff);
+ // Repacked cache and uniform VM shift: no fixed filename/UUID/file offset path is used.
+ constexpr uint64_t shift=0x200000,vm=0x100000000ULL;
+ reset();proof(0,shift,vm);assert(!page(0,4,shift));assert(page(0,5,shift));assert(page(0,4,shift));for(unsigned i:{1U,2U,3U})assert(page(0,i,shift));
+ auto h=header(1,shift,vm),expected=h;RuntimeCache::replaceChanges(VCNPageData::Entries[0],expected.data(),[](void*d,const void*s,size_t n){memcpy(d,s,n);});
+ call(&one,headerOffset(1)+shift,h.data());assert(h==expected);for(unsigned i=1;i<VCNPageData::Count;++i)assert(page(1,i,shift));
+ // Entire metadata image must have one uniform VM shift and canonical section geometry.
+ reset();h=header(0,shift,vm);q(h.data()+RuntimeCacheData::Images[0].segments[1].offset+24,RuntimeCache::wide(h.data()+RuntimeCacheData::Images[0].segments[1].offset+24)+4096);call(&one,headerOffset(0)+shift,h.data());assert(!page(0,2,shift));
+ reset();proof(0);assert(page(0,5));assert(!page(0,4,0,&two));one.vid++;assert(!page(0,4));proof(0);assert(!page(0,4));assert(page(0,5));assert(page(0,4));
+ reset();proof(0);writeFailure=true;assert(!page(0,5));writeFailure=false;assert(!page(0,4));
+ reset();proof(0);restoreFailure=true;assert(page(0,5));restoreFailure=false;assert(!page(0,4));
+ reset();proof(0);nativeN=1;assert(!page(0,5));nativeN=0;assert(!page(0,4));
+ reset();nativeN=1;proof(0);nativeN=0;assert(page(0,5));assert(page(0,4));
+ reset();proof(0);proof(0,shift,vm);assert(!page(0,2));assert(!page(0,2,shift));
+ reset();proof(0);h=header(0);h[0]^=1;call(&one,headerOffset(0),h.data());assert(!page(0,2));
+ reset();proof(0);nativeT=1;proof(0);nativeT=0;assert(!page(0,2));
+ reset();proof(0);proofNumber=metalNumber=videoNumber=nullptr;assert(page(0,5));assert(page(0,4));
+ for(unsigned bad=0;bad<5;++bad){reset();h=header(0,shift,vm);const auto& p=RuntimeCacheData::Images[0];
+  if(bad==0)q(h.data()+p.sections[0].offset+32,RuntimeCache::wide(h.data()+p.sections[0].offset+32)+4096);
+  if(bad==1)w(h.data()+p.sections[0].offset+48,RuntimeCache::word(h.data()+p.sections[0].offset+48)+1);
+  if(bad==2)q(h.data()+p.segments[0].offset+40,headerOffset(0)+shift+4096);
+  if(bad==3)q(h.data()+p.segments[3].offset+24,RuntimeCache::UserLimit-1);
+  if(bad==4)q(h.data()+p.segments[0].offset+48,RuntimeCache::FileLimit);
+  call(&one,headerOffset(0)+shift,h.data());assert(!page(0,2,shift));}
+ reset();for(unsigned i=0;i<RuntimeCache::SlotCount+1;++i){auto original=header(0);assert(runtimeState.observe(100+i,20,"/System/Library/dyld/dyld_shared_cache_x86_64h.07",headerOffset(0),original.data())==1);}
+ assert(!runtimeState.find(100,20) && runtimeState.find(100+RuntimeCache::SlotCount,20));++cases;
+ // Hostile/irrelevant path and identity: existing fixed offsets do not grant a match.
+ for(const char* path:{"/tmp/dyld_shared_cache_x86_64h.12","/System/Library/dyld/not_a_cache","/System/Library/dyld/dyld_shared_cache_x86_64h.1bad"}){
+  reset();h=header(0);call(&one,headerOffset(0),h.data(),path);assert(!page(0,2));}
+ for(unsigned g=0;g<2;++g)for(unsigned i=0;i<RuntimeCacheData::Images[g].headerSize && i<4096;++i){
+  if(RuntimeCacheData::Images[g].mask[i])continue;reset();h=header(g);h[i]^=1;call(&one,headerOffset(g),h.data());assert(!runtimeState.find(reinterpret_cast<uintptr_t>(&one),one.vid));}
+ // Corrupt each code-page byte outside deliberately relocated metadata.
+ for(unsigned group=0;group<2;++group){const auto* entries=group?VCNPageData::Entries:GlobalPageData::Entries;unsigned count=group?VCNPageData::Count:GlobalPageData::Count;
+  for(unsigned index=0;index<count;++index){const auto& e=entries[index];if(!e.metal || (!group&&index==SubmitData::ProfileIndex))continue;
+   for(unsigned byte=0;byte<4096;++byte){auto at=e.sharedOffset-RuntimeCacheData::Images[group].sharedOffset+byte;if(at<RuntimeCacheData::Images[group].headerSize && RuntimeCacheData::Images[group].mask[at])continue;
+    std::array<unsigned char,4096> data{},before{};memcpy(data.data(),e.original,4096);data[byte]^=1;before=data;reset();proof(group);if(!group&&index==SubmitData::MethodIndex)assert(page(0,5));call(&one,e.fileOffset,data.data());assert(data==before);}
+  }
+ }
+ for(int v=0;v<16;++v)for(int t=0;t<4;++t)for(int n=0;n<4;++n){reset();nativeV=v;nativeT=t;nativeN=n;proof(0);page(0,5);const bool allowed=(v&1)&&t==0&&n==0;assert(page(0,4)==allowed);}
+ // Lock allocation failure retains exact 0.3.3 render/video bytes; SubmitGuard stays native.
+ reset();submitLock=nullptr;currentPath=GlobalPageData::Entries[2].paths[0];std::array<unsigned char,4096> data{};memcpy(data.data(),GlobalPageData::Entries[2].original,4096);call(&one,GlobalPageData::Entries[2].fileOffset,data.data(),currentPath);assert(!memcmp(data.data(),GlobalPageData::Entries[2].patched,4096));assert(!page(0,4));
+ // The real callback bodies run concurrently with isolated vnode and kernel-write adapters.
+ reset();Vnode concurrent[4]={{101},{102},{103},{104}};std::thread threads[4];
+ for(unsigned t=0;t<4;++t)threads[t]=std::thread([&,t]{
+  currentPath="/System/Library/dyld/dyld_shared_cache_x86_64h.08";
+  for(unsigned iteration=0;iteration<32;++iteration){
+   auto metadata=header(0);int v,tflag,n;validatePage(&concurrent[t],nullptr,headerOffset(0),metadata.data(),&v,&tflag,&n);
+   for(unsigned index:{5U,4U,2U}){const auto& e=GlobalPageData::Entries[index];std::array<unsigned char,4096> bytes{};memcpy(bytes.data(),e.original,4096);
+    validatePage(&concurrent[t],nullptr,e.fileOffset,bytes.data(),&v,&tflag,&n);assert(v==1&&tflag==0&&n==0);assert(!memcmp(bytes.data(),e.patched,4096));}
+  }
+ });
+ for(auto& t:threads)t.join();
+ printf("{\"passed\":true,\"callback_cases\":%u,\"parallel_callbacks\":512,\"native_signature_outputs_preserved\":true,\"runtime_layout_shift_tested\":true,\"metadata_payload_disjoint\":true}\n",cases);
+}

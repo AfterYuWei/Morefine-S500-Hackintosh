@@ -2,15 +2,18 @@
 
 | 路径 | 内容 |
 | --- | --- |
-| `NootedRed-Clean-Source.zip` | NootedRed 本地修订、构建与打包脚本、初始化审计、固定依赖及许可证 |
-| [GLDualQuadFix](GLDualQuadFix) | OpenGL / Metal 0.2.0 的修补数据、页面生成器、构建脚本、检查工具源码与 CPU 回归 |
+| `NootedRed-Current-Source.zip` | 对应现用核心的完整本地源码、构建/打包与初始化审计、固定 Lilu/MacKernelSDK 依赖及许可证 |
+| [GLDualQuadFix](GLDualQuadFix) | 0.3.4 原生签名页面桥接、运行时适配、完整页面数据、检查器及真实回调 CPU 对照 |
+| [Cache-Match](Cache-Match) | 更新前只读函数/引用匹配、缓存布局验证和审查页面重建 |
 | [ACPI](ACPI) | AX200 电源适配 DSL |
 | [Kext-Addons](Kext-Addons) | 第三方组件的固定发布来源 |
 
-## NootedRed
+## NootedRed 核心
 
-直接上游为 [steve12311/NootedRed](https://github.com/steve12311/NootedRed)，固定提交 `1983f326ebedda9e5596ee6e8ba47af52420ec11`，派生自 [ChefKissInc/NootedRed](https://github.com/ChefKissInc/NootedRed)。本地修订包含 compute 提交桥接和 KernelVersion 优先初始化约束。
+直接上游为 [steve12311/NootedRed](https://github.com/steve12311/NootedRed)，核心基线提交 `1983f326ebedda9e5596ee6e8ba47af52420ec11`，派生自 [ChefKissInc/NootedRed](https://github.com/ChefKissInc/NootedRed)。本地版本保留 compute 提交桥接、KernelVersion 优先初始化，并包含由 `-XianVCNEncodeTrial` 控制的 VCN 试验桥接。现用版本为 0.9.0，构建修订 `Clean-Tahoe-Core-1+VCNEncodeTrial-1`。
 
-解压源码 ZIP 后设置 `CLANG` 与 `SDKROOT`，运行 `build-local.py`，再运行 `package-kext.py`。打包脚本使用随附的 `bundle-info.plist`，输出构建产物；编译器及系统 SDK 需自行准备。
+解压源码 ZIP 后设置 `CLANG` 与 `SDKROOT`，依次运行 `build-local.py` 和 `package-kext.py`。固定 26 个 C++ 单元，打包脚本使用随附的 `bundle-info.plist`。编译器和系统 SDK 需自行准备，不会安装驱动。
 
-固定依赖为 Lilu `0515f40b7f2a096adc85e832a4c6104fbd07f936` 与 MacKernelSDK `7af1933c27aefcbdf4809ee44478829aad30f9c1`。构建、签名、源码重建和运行时结果见 [验证摘要](../docs/current-validation.json)。
+固定依赖为 Lilu `0515f40b7f2a096adc85e832a4c6104fbd07f936` 与 MacKernelSDK `7af1933c27aefcbdf4809ee44478829aad30f9c1`。GLDualQuadFix 可共享该依赖目录。公开核心和 0.3.4 源码重新构建后的整个签名组件均与分发二进制逐字节一致。
+
+渲染及只读解析器参考 [steve12311/NootedRed pre-release.9 固定提交](https://github.com/steve12311/NootedRed/tree/ac1a08e234b0f0c5391217746d0a72b0375e6c91)；本地内核采用全局原生页面校验桥接，运行时仅接受已知实现的兼容布局。实现、许可与验证范围见各目录及 [当前验证摘要](../docs/current-validation.json)。
