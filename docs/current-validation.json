@@ -1,6 +1,6 @@
 {
-  "date": "2026-10-25",
-  "state": "RUNTIME_CACHE_INITIAL_ACCEPTANCE_PASSED",
+  "date": "2026-11-03",
+  "state": "PRE15_BACKPORT_INSTALLED_PENDING_REBOOT",
   "system": {
     "macOS": "26.7.1",
     "build": "25G241",
@@ -17,73 +17,101 @@
     "PVE_machine_specific_entry": "omitted from public config; configure per target disk"
   },
   "NootedRed": {
-    "version": "0.9.0",
-    "local_revision": "Clean-Tahoe-Core-1+VCNEncodeTrial-1",
-    "uuid": "1FBDC783-D4DC-3964-ACBA-053BE23ED69D",
-    "sha256": "6b0a3b00579eab513921ab7b3414d80ea5c51666385a0396b3e4df593a35eb21"
+    "version": "0.9.1",
+    "local_revision": "Clean-Tahoe-Core-2+Pre15-Backport-1",
+    "uuid": "12674A3A-2171-3832-8E28-6F7A60C93045",
+    "sha256": "edb26c5a785a0bc6ceb6949667fdebe7a920ebd174dc5dca104783f2a4d26517"
   },
   "GLDualQuadFix": {
-    "version": "0.3.4",
-    "uuid": "385B87F1-45EF-37C6-AD19-A5341E7A1AF0",
-    "sha256": "3a48593fdcec2915db618bc889034d61a36f3c19fa615035f9c9f453deee266c",
-    "features": [
-      "native synchronization",
-      "ComputeScratch",
-      "SubmitGuard",
-      "signed-page runtime cache layout adaptation",
-      "existing GL and VCN21"
-    ]
+    "version": "0.3.5",
+    "uuid": "FC09D691-B604-3C28-AEDD-194C7A9D234B",
+    "sha256": "fbcb84330c8c5534236453e14116050942e25ad5d11665a3edf07e175700bede"
   },
   "runtime": {
-    "boot_date": "2026-10-25",
-    "expected_loaded_UUIDs": true,
-    "GL_patched": true,
-    "cache_template_pages": 16,
-    "SubmitGuard_branch_and_RX": true,
-    "driver_written_bitmaps": {
-      "image_proofs": 3,
-      "Metal_applied": 62,
-      "video_applied": 1023
-    },
-    "runtime_adapter_executed": true,
-    "small_compute_outputs": 64,
-    "compute_mismatches": 0,
-    "command_buffers": 1,
-    "user_app_feedback": {
-      "QQ_Codex": "normal",
-      "Netease_original_playlist": "normal",
-      "Edge_original_video": "normal"
-    },
-    "specific_user_test_duration_recorded": false,
-    "selected_kernel_signature_GPU_log_matches": 0,
-    "corresponding_new_diagnostic_reports": 0
+    "candidate_loaded": false,
+    "reboot_performed": false,
+    "new_GL_Metal_video_pages_verified_after_reboot": false,
+    "new_application_and_Main10_hardware_validation": false
   },
-  "validation": {
-    "callback_tests_per_mode": 133213,
+  "offline_validation": {
+    "constructors_and_static_analysis": true,
+    "signatures_verified": true,
+    "isolated_source_archive_rebuild_entire_signed_bundles_byte_identical": true,
+    "callback_cases_per_mode": 141429,
     "parallel_callbacks_per_mode": 512,
+    "conditional_DualQuad_native_cases_per_mode": 786432,
+    "SE_CU_native_cases": 68672,
+    "Main10_parameter_cases_per_mode": 36,
+    "actual_core_source_fault_and_boundary_cases_per_mode": 26,
     "modes": [
       "normal",
       "UBSan"
     ],
-    "cache_resolver_cases": 174,
-    "cache_inventory_cases": 22,
-    "install_rollback_and_four_write_failures": true,
-    "source_rebuild": "entire signed NootedRed and GLDualQuadFix bundles byte-identical",
-    "ocvalidate": "PASS, OpenCore 1.0.8"
+    "read_only_cache_resolver_cases": 174,
+    "real_cache_reconstructed_pages": 16,
+    "real_cache_pages_equal_new_templates": true,
+    "install_rollback_and_write_failure_injections": 7,
+    "ocvalidate": "PASS 1.0.8",
+    "cache_inventory_cases": 22
+  },
+  "previous_acceptance": {
+    "date": "2026-10-25",
+    "NootedRed": {
+      "version": "0.9.0",
+      "local_revision": "Clean-Tahoe-Core-1+VCNEncodeTrial-1",
+      "uuid": "1FBDC783-D4DC-3964-ACBA-053BE23ED69D",
+      "sha256": "6b0a3b00579eab513921ab7b3414d80ea5c51666385a0396b3e4df593a35eb21"
+    },
+    "GLDualQuadFix": {
+      "version": "0.3.4",
+      "uuid": "385B87F1-45EF-37C6-AD19-A5341E7A1AF0",
+      "sha256": "3a48593fdcec2915db618bc889034d61a36f3c19fa615035f9c9f453deee266c",
+      "features": [
+        "native synchronization",
+        "ComputeScratch",
+        "SubmitGuard",
+        "signed-page runtime cache layout adaptation",
+        "existing GL and VCN21"
+      ]
+    },
+    "runtime": {
+      "boot_date": "2026-10-25",
+      "expected_loaded_UUIDs": true,
+      "GL_patched": true,
+      "cache_template_pages": 16,
+      "SubmitGuard_branch_and_RX": true,
+      "driver_written_bitmaps": {
+        "image_proofs": 3,
+        "Metal_applied": 62,
+        "video_applied": 1023
+      },
+      "runtime_adapter_executed": true,
+      "small_compute_outputs": 64,
+      "compute_mismatches": 0,
+      "command_buffers": 1,
+      "user_app_feedback": {
+        "QQ_Codex": "normal",
+        "Netease_original_playlist": "normal",
+        "Edge_original_video": "normal"
+      },
+      "specific_user_test_duration_recorded": false,
+      "selected_kernel_signature_GPU_log_matches": 0,
+      "corresponding_new_diagnostic_reports": 0
+    },
+    "scope": "Historical 0.3.4 results; not validation of the new 0.3.5 payloads."
   },
   "limits": [
-    "Only this real OS/cache was runtime-tested; relocated layouts are synthetic tests.",
-    "Same image identities, canonical section ABI and complete code pages required; unknown implementations rejected.",
-    "Actual scratch allocation and unused-tail writes were not instrumented in real applications.",
-    "Sleep/wake, DRM, other applications and long-term stability unverified.",
-    "VCN remains a trial; short encoder/pixel tests do not establish sustained performance or resolve UU HEVC extra waiting."
+    "New code is installed but not yet boot-validated.",
+    "Main10 hardware encoding, decoded pixel comparisons and sustained performance remain unverified.",
+    "Only Darwin 25.6 and single 1002:15e7 supported; no wider pre15 architecture/system/device migration.",
+    "Sleep/wake, DRM, other applications and long-term stability remain unverified."
   ],
   "publication": {
     "format": "EFI directory",
     "identity_redacted": true,
     "private_PVE_path_omitted": true,
-    "private_backups_raw_reports_and_machine_installers_published": false,
+    "private_backups_and_machine_installers_published": false,
     "integrity_manifest": "EFI-SHA256.txt",
-    "source_snapshot": "Verified deployed 0.3.4 snapshot; publication config identity/PVE redaction itself is not a new boot test."
+    "status": "Local repository update; upstream push not performed."
   }
 }

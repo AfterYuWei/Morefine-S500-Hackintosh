@@ -69,7 +69,7 @@ int main(void)
         setup(id,dual,cap,capacity,initial);
         original(context); check(capacity,native);
         memcpy(saved,context,sizeof(context));
-        unsigned expected=(initial&~1u)|((id==0x15e7)||(dual&&cap));
+        unsigned expected=(initial&~1u)|(dual&&((id==0x15e7)||cap));
         setup(id,dual,cap,capacity,initial);
         replacement(context); check(capacity,expected);
         put32(saved,0x1398,expected);

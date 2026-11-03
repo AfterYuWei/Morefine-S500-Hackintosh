@@ -67,6 +67,17 @@ int main(){
  for(int v=0;v<16;++v)for(int t=0;t<4;++t)for(int n=0;n<4;++n){reset();nativeV=v;nativeT=t;nativeN=n;proof(0);page(0,5);const bool allowed=(v&1)&&t==0&&n==0;assert(page(0,4)==allowed);}
  // Lock allocation failure retains exact 0.3.3 render/video bytes; SubmitGuard stays native.
  reset();submitLock=nullptr;currentPath=GlobalPageData::Entries[2].paths[0];std::array<unsigned char,4096> data{};memcpy(data.data(),GlobalPageData::Entries[2].original,4096);call(&one,GlobalPageData::Entries[2].fileOffset,data.data(),currentPath);assert(!memcmp(data.data(),GlobalPageData::Entries[2].patched,4096));assert(!page(0,4));
+ // New OpenGL SE page and conditional DualQuad: exact-page writes and complete rejection.
+ for(unsigned index:{0U,7U}){
+  const auto& e=GlobalPageData::Entries[index];
+  for(unsigned byte=0;byte<4096;++byte){reset();std::array<unsigned char,4096> data{},before{};
+   memcpy(data.data(),e.original,4096);data[byte]^=1;before=data;
+   call(&one,e.fileOffset,data.data(),e.paths[0]);assert(data==before);}
+  for(int v:{0,1,15})for(int t:{0,1})for(int n:{0,1}){reset();nativeV=v;nativeT=t;nativeN=n;
+   std::array<unsigned char,4096> data{};memcpy(data.data(),e.original,4096);
+   call(&one,e.fileOffset,data.data(),e.paths[0]);
+   assert(!memcmp(data.data(),((v&1)&&!t&&!n)?e.patched:e.original,4096));}
+ }
  // The real callback bodies run concurrently with isolated vnode and kernel-write adapters.
  reset();Vnode concurrent[4]={{101},{102},{103},{104}};std::thread threads[4];
  for(unsigned t=0;t<4;++t)threads[t]=std::thread([&,t]{

@@ -17,7 +17,7 @@
 	<key>CFBundlePackageType</key>
 	<string>KEXT</string>
 	<key>CFBundleShortVersionString</key>
-	<string>0.9.0</string>
+	<string>0.9.1</string>
 	<key>CFBundleSignature</key>
 	<string>????</string>
 	<key>CFBundleSupportedPlatforms</key>
@@ -25,7 +25,7 @@
 		<string>MacOSX</string>
 	</array>
 	<key>CFBundleVersion</key>
-	<string>0.9.0</string>
+	<string>0.9.1</string>
 	<key>DTCompiler</key>
 	<string>Apple clang 17.0.0 (manual build)</string>
 	<key>DTSDKName</key>
@@ -82,15 +82,21 @@
 	<key>OSBundleRequired</key>
 	<string>Safe Boot</string>
 	<key>XianBuildRevision</key>
-	<string>Clean-Tahoe-Core-1+VCNEncodeTrial-1</string>
+	<string>Clean-Tahoe-Core-2+Pre15-Backport-1</string>
 	<key>XianCleanRevision</key>
+	<integer>2</integer>
+	<key>XianPre15BackportRevision</key>
 	<integer>1</integer>
+	<key>XianPre15Source</key>
+	<string>690e6c528e59adfa0f0daf12628bf2f1bb4cf8bb</string>
 	<key>XianVCNEncodeTrialRevision</key>
+	<integer>1</integer>
+	<key>XianVCNMain10TrialRevision</key>
 	<integer>1</integer>
 	<key>XianVCNTrialArgument</key>
 	<string>-XianVCNEncodeTrial</string>
 	<key>XianVideoCapsChange</key>
-	<string>Remove IOGVACodec and IOGVAHEVCDecode declarations; engines remain disabled; software fallback candidate</string>
+	<string>Static codec/decode declarations removed; the enabled local VCN trial publishes codec readiness dynamically.</string>
 	<key>XianVideoCapsRevision</key>
 	<integer>1</integer>
 	<key>XianVideoCapsScope</key>

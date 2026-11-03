@@ -1,0 +1,10 @@
+{
+  "pages": {
+    "0x310b47000": {
+      "original": "38948d98ded6323a939ed0d5f468e777cd527f0a7938d266d48502c778ddf295",
+      "current": "9c336ea4f1d15596d1c8b74f6ca5f6d3bfa5dcdd295ffe20d43869af8f6f6d16",
+      "previous": "424f2460f6e65427f1bca32333fb41fd05a2dab4a4de540928bbbce4a96139bd"
+    }
+  },
+  "scope": "Exact complete 0.3.4 page comparison only; never permits unknown bytes or installation."
+}

@@ -21,15 +21,15 @@
 | --- | --- |
 | 固态独立启动 | 已验证 |
 | 图形引导菜单 | 已配置 OpenCanopy / GoldenGate，菜单超时 5 秒 |
-| 核显驱动 | NootedRed 0.9.0 本地 VCN 试验修订已通过本机重启加载验证 |
-| OpenGL / Metal 修补 | GLDualQuadFix 0.3.4；原生同步、ComputeScratch、SubmitGuard 与运行时缓存适配已通过本机初步验收 |
+| 核显驱动 | NootedRed 0.9.1 本地 pre15 合入版已部署，待重启验证 |
+| OpenGL / Metal 修补 | GLDualQuadFix 0.3.5 已部署，新增条件 DualQuad、SE/CU 与 Main10 参数修正；待重启验证 |
 | Wi-Fi | 已配置 AX200 对应 AirportItlwm 2.4.1 |
 | 蓝牙 | 2.5.2 已加载；键盘连接与短时音频采样通过，距离及长期稳定性未验证 |
 | USB | 已配置 USBToolBox 与本机 UTBMap |
 | NVMe 电源管理 | NVMeFix 已验证加载，已观察到 APST 与 NVMePMProxy |
 | CPU 电源与监控 | AMD 电源驱动及 SMC 插件已验证加载，可读取监控数据 |
 | 3.5mm 音频 | 未配置 |
-| 视频编码 | 保留 VCN 试验路径；本机短时 H.264 / HEVC 编码与像素对照通过，持续性能及 UU 低延迟仍待验证 |
+| 视频编码 | 保留 VCN 试验路径；新增实验性 HEVC Main10。此前 H.264 / HEVC 短时像素对照属于旧版，新组合与 Main10 尚待实机验证 |
 | 睡眠唤醒、DRM、连续互通 | 未验证 |
 
 蓝牙音频在 ATK 与 Logitech 无线接收器同时使用时曾出现明显断续，单接收器对照基本顺畅。存在此问题时可使用有线外设或单接收器组合。CPU 监控读数精度、实际节能效果及长期稳定性尚未完成验证。
@@ -40,8 +40,8 @@
 | --- | --- | --- |
 | Lilu | 1.7.2 | 补丁框架 |
 | VirtualSMC | 1.3.8 | SMC 兼容 |
-| NootedRed-Tahoe | 0.9.0，本地修订 | AMD 核显兼容 |
-| GLDualQuadFix | 0.3.4 | 全局渲染修补、Scratch、提交尾部防护与运行时缓存布局适配 |
+| NootedRed-Tahoe | 0.9.1，本地 pre15 合入版 | AMD 核显兼容、引擎分配失败处理与实验性 Main10 宣告 |
+| GLDualQuadFix | 0.3.5 | 全局渲染、条件 DualQuad、SE/CU、Scratch、提交防护与 Main10 参数修正 |
 | AMFIPass | 1.4.1 | Tahoe 签名兼容 |
 | RestrictEvents | 1.1.6 | 系统兼容与 CPU 名称配置 |
 | AppleMCEReporterDisabler | 1.2 | AMD 平台兼容 |
@@ -61,7 +61,7 @@ AX200 Wi-Fi 使用 jzrodriguez98/itlwm `1.1.0` 发布包，蓝牙组件使用 ls
 
 ## 图形适配
 
-NootedRed 提供核显兼容，GLDualQuadFix 0.3.4 在原生签名页验证之后处理全局 GL / Metal / VA 页面。原生同步、ComputeScratch、SubmitGuard 和运行时缓存布局适配均已合入，QQ/Codex、网易云原歌单及 Edge 原视频通过本机初步使用验证。
+NootedRed 提供核显兼容，GLDualQuadFix 0.3.5 在原生签名页验证之后处理全局 GL / Metal / VA 页面。保留原生同步、ComputeScratch、SubmitGuard 和运行时缓存布局适配，并选择性合入 pre15 的本机适用改动。新版本已部署并通过离线核验，尚未重启验证；QQ/Codex、网易云原歌单及 Edge 原视频的既有正常反馈属于 0.3.4，不代表新版本已通过。范围及验证记录见 [pre15 合入说明](docs/pre15-backport.md)。
 
 自动适配限于同一 Apple 映像身份、相同 ABI 与完整代码页保持一致的兼容缓存搬移，仍要求 Darwin 25.6 和单核显 `1002:15e7`。其他实现、不同真实缓存版本及长期稳定性需独立验证。
 

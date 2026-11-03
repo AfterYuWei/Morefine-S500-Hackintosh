@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include <string.h>
 #include "gl_blend_bytes.h"
+#include "gl_se_bytes.h"
 int main(void)
 {
     const char *path="/System/Library/Extensions/AMDRadeonX5000GLDriver.bundle/Contents/MacOS/AMDRadeonX5000GLDriver";
@@ -13,12 +14,13 @@ int main(void)
         const char *name=_dyld_get_image_name(i);
         if(!name || strcmp(name,path)!=0) continue;
         const unsigned char *p=(const unsigned char *)_dyld_get_image_header(i)+0x819e;
-        if(memcmp(p,Replacement,sizeof(Replacement))==0) {
-            puts("PATCHED: expected GL blend payload bytes observed in the loaded Apple GL driver.");
+        const unsigned char *se=(const unsigned char *)_dyld_get_image_header(i)+0xe0a8;
+        if(memcmp(p,Replacement,sizeof(Replacement))==0 && memcmp(se,SEPatched,sizeof(SEPatched))==0) {
+            puts("PATCHED: conditional GL DualQuad and SE/CU payload bytes observed in the loaded Apple GL driver.");
             puts("This verifies loaded code only; app rendering and GPU stability still require real operation.");
             return 0;
         }
-        if(memcmp(p,Original,sizeof(Original))==0) {
+        if(memcmp(p,Original,sizeof(Original))==0 && memcmp(se,SEOriginal,sizeof(SEOriginal))==0) {
             puts("NATIVE: original GL function observed; GLDualQuadFix is not applied in this process.");
             return 10;
         }

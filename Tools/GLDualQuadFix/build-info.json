@@ -1,11 +1,12 @@
 {
-  "gl": {
-    "uuid": "385B87F1-45EF-37C6-AD19-A5341E7A1AF0",
-    "sha256": "3a48593fdcec2915db618bc889034d61a36f3c19fa615035f9c9f453deee266c"
-  },
   "core": {
-    "uuid": "1FBDC783-D4DC-3964-ACBA-053BE23ED69D",
-    "sha256": "6b0a3b00579eab513921ab7b3414d80ea5c51666385a0396b3e4df593a35eb21"
+    "uuid": "12674A3A-2171-3832-8E28-6F7A60C93045",
+    "sha256": "edb26c5a785a0bc6ceb6949667fdebe7a920ebd174dc5dca104783f2a4d26517"
   },
-  "version": "0.3.4"
+  "gl": {
+    "uuid": "FC09D691-B604-3C28-AEDD-194C7A9D234B",
+    "sha256": "fbcb84330c8c5534236453e14116050942e25ad5d11665a3edf07e175700bede"
+  },
+  "version": "0.3.5",
+  "core_version": "0.9.1"
 }

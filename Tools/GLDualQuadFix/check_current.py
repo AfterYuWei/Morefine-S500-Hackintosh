@@ -10,7 +10,7 @@ def run(name,args,binary=False):
     return p.returncode,p.stdout if binary else (p.stdout+p.stderr).decode(errors='replace')
 code,loaded=run('loaded-kexts',['/usr/bin/kmutil','showloaded','--list-only']);acode,args=run('boot-args',['/usr/sbin/sysctl','kern.bootargs']);run('boot-time',['/usr/sbin/sysctl','kern.boottime'])
 active=code==0 and acode==0 and all(meta[x]['uuid'] in loaded.upper() for x in ['core','gl']) and '-XianVCNEncodeTrial' in args and '-NRedDisplayFix' not in args
-result=dict(status='NOT_BOOTED_INTO_RUNTIME_CACHE_CANDIDATE',expected_identities_loaded=active,gpu_submissions=False,checks={})
+result=dict(status='NOT_BOOTED_INTO_PRE15_BACKPORT',expected_identities_loaded=active,gpu_submissions=False,checks={})
 if active:
     for name,exe in [('GL','gl-inspect'),('Cache','runtime-cache-inspect')]:
         code,text=run(name,[str(P/exe)]);result['checks'][name]=dict(returncode=code,text=text);active&=code==0
@@ -29,7 +29,7 @@ if active:
         except Exception as error:result['property_parse_error']=str(error)
     good=len(nodes)==1 and nodes[0].get('XianRuntimeCacheAdapterReady') is True and nodes[0].get('XianRuntimeCacheAdapterRevision')==1 and nodes[0].get('XianRuntimeCacheImageProofs',0)&3==3 and nodes[0].get('XianRuntimeCacheMetalApplied',0)&0x3e==0x3e and nodes[0].get('XianRuntimeCacheVideoApplied',0)&0x3ff==0x3ff
     result['kernel_runtime_properties']=nodes;result['runtime_adapter_executed_and_wrote_all_payload_pages']=good;active&=good
-    result['status']='RUNTIME_CACHE_ADAPTER_AND_PAGES_CONFIRMED_APP_REGRESSION_PENDING' if active else 'RUNTIME_CHECK_FAILED_STOP_APP_TESTS'
+    result['status']='PRE15_BACKPORT_PAGES_CONFIRMED_APP_AND_MAIN10_TESTS_PENDING' if active else 'RUNTIME_CHECK_FAILED_STOP_APP_TESTS'
 result['passed']=active;(R/'result.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
-print(result['status']);print('报告：'+str(R));print('未提交 GPU 或编码任务。通过后仍需确认 QQ/Codex、网易云原歌单和 Edge 原视频的实际使用。')
+print(result['status']);print('报告：'+str(R));print('未提交 GPU 或编码任务。通过后仍需确认 QQ/Codex、网易云原歌单和 Edge 原视频；Main10 实际编码需单独像素验收。')
 raise SystemExit(0 if active else 1)

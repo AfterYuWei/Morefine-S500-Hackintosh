@@ -403,7 +403,7 @@
 				<key>BundlePath</key>
 				<string>NootedRed-Tahoe.kext</string>
 				<key>Comment</key>
-				<string>NootedRed 0.9.0 Clean Core + VCN Encode Trial 1; experimental</string>
+				<string>NootedRed 0.9.1 local pre15 backport; engine allocation/rel32 checks; Main10 trial</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
@@ -421,7 +421,7 @@
 				<key>BundlePath</key>
 				<string>GLDualQuadFix.kext</string>
 				<key>Comment</key>
-				<string>GLDualQuadFix 0.3.4; runtime cache layout adapter; signed pages + SubmitGuard/Scratch/VCN21</string>
+				<string>GLDualQuadFix 0.3.5; conditional DualQuad + SE/CU; Main10 trial; global signed pages</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>

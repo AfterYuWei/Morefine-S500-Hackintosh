@@ -1,0 +1,133 @@
+{
+  "state": "OFFLINE_SOURCE_PREPARED_NOT_INSTALLED",
+  "source_commit": "690e6c528e59adfa0f0daf12628bf2f1bb4cf8bb",
+  "core_version": "0.9.1 local backport",
+  "gl_version": "0.3.5",
+  "native_pages_verified": [
+    {
+      "file": "global_page_data.hpp",
+      "index": 0,
+      "observed": "complete_verified_current_payload",
+      "sha256": "b31be419d02645145c3b26f16f90b168aed0436e499013163bfd92dc2f4c5a79"
+    },
+    {
+      "file": "global_page_data.hpp",
+      "index": 1,
+      "observed": "complete_verified_current_payload",
+      "sha256": "ea575c0d66669f56efd8b1acab227a3665322056455b4d64d8eca9b39b5c9265"
+    },
+    {
+      "file": "global_page_data.hpp",
+      "index": 2,
+      "observed": "complete_verified_current_payload",
+      "sha256": "9161b89ee90d67806690b1b80030560756f832fda59010ef7d5612e5d1a3c62b"
+    },
+    {
+      "file": "global_page_data.hpp",
+      "index": 3,
+      "observed": "complete_verified_current_payload",
+      "sha256": "057ba03828d89c492515cb761c6fce0082a4e9fa94e5081a3686de20422ce394"
+    },
+    {
+      "file": "global_page_data.hpp",
+      "index": 4,
+      "observed": "complete_verified_current_payload",
+      "sha256": "80ee6c57540b6bb25d6956140c70f587de13874f6374c4cbd1158248a5b8736b"
+    },
+    {
+      "file": "global_page_data.hpp",
+      "index": 5,
+      "observed": "complete_verified_current_payload",
+      "sha256": "d6bc0126a5f9537e815036a7d15eda323483d434e4574993215de3fc91301bd5"
+    },
+    {
+      "file": "global_page_data.hpp",
+      "index": 6,
+      "observed": "canonical_native",
+      "sha256": "9148d5882f33e8f8f954eedaf813cd854c89bcdd1c6028be7b17d96e06fee147"
+    },
+    {
+      "file": "global_page_data.hpp",
+      "index": 7,
+      "observed": "canonical_native",
+      "sha256": "8871af2e3a830368d848c68e5f588ee73cbb331601b9441547806ca517f81610"
+    },
+    {
+      "file": "vcn_page_data.hpp",
+      "index": 0,
+      "observed": "complete_verified_current_payload",
+      "sha256": "3104b4f3bbc94c4bdb2bdd1f5be9737a52a6c3307a4b3f3ab79029148bd7ef1c"
+    },
+    {
+      "file": "vcn_page_data.hpp",
+      "index": 1,
+      "observed": "complete_verified_current_payload",
+      "sha256": "bd9310d4a249505530474178cc53505260af2fe7d4fdbe216198988e157a4cec"
+    },
+    {
+      "file": "vcn_page_data.hpp",
+      "index": 2,
+      "observed": "complete_verified_current_payload",
+      "sha256": "2f2795a24562afc8dcaecc8b6e1e1a68d5693401feac4adb776e5781c285fb5f"
+    },
+    {
+      "file": "vcn_page_data.hpp",
+      "index": 3,
+      "observed": "complete_verified_current_payload",
+      "sha256": "03fb7b717571d12c8a133963702c460bccb3d5d43a2e9bed788aded4b935b6d5"
+    },
+    {
+      "file": "vcn_page_data.hpp",
+      "index": 4,
+      "observed": "complete_verified_current_payload",
+      "sha256": "424f2460f6e65427f1bca32333fb41fd05a2dab4a4de540928bbbce4a96139bd"
+    },
+    {
+      "file": "vcn_page_data.hpp",
+      "index": 5,
+      "observed": "complete_verified_current_payload",
+      "sha256": "c4bdbd0e467829628b53b70bc846289fc499e3c1873c36610ea89c79aab6bff3"
+    },
+    {
+      "file": "vcn_page_data.hpp",
+      "index": 6,
+      "observed": "complete_verified_current_payload",
+      "sha256": "0f710f936b3f0a775d4649f86c823b67b510d19b96372da90d34b3b083026c3f"
+    },
+    {
+      "file": "vcn_page_data.hpp",
+      "index": 7,
+      "observed": "canonical_native",
+      "sha256": "e9e68bcf5d04d2a2e2cf9391449ebb5997dac871458edcf8bf0117a2f0be2f76"
+    },
+    {
+      "file": "vcn_page_data.hpp",
+      "index": 8,
+      "observed": "canonical_native",
+      "sha256": "80788444d687fc548ce95c31f78f1ae36c3442a3d79191decde3fadad1bf4fb1"
+    },
+    {
+      "file": "vcn_page_data.hpp",
+      "index": 9,
+      "observed": "canonical_native",
+      "sha256": "fc60e68b0c3197ae6a0919d0db714f1a9dd197ebe2cd545f30c4ae6073552b14"
+    }
+  ],
+  "Main10_function_page_offset": "0xc1e",
+  "native_encoder_sha256": "c8193ea2d2c7193012a5618b6918d41fffe30ad0c1389256fee983e66ac24347",
+  "patched_encoder_sha256": "0f9a90949f2c30e07475ae7bc36d443edf2d39c6f76b806b7c2900ab38a4bc4b",
+  "retained": [
+    "global validated-page architecture",
+    "Darwin 25.6 and single 15e7 gates",
+    "VCN page-readiness dependency",
+    "existing 21-site selection",
+    "native AppleGVA and PSP selection",
+    "native synchronization, Scratch and SubmitGuard"
+  ],
+  "not_imported": [
+    "private COW/shared-region execution",
+    "new VPF/FVRC architecture",
+    "multi-OS/device expansion",
+    "SIP or boot argument changes"
+  ]
+}

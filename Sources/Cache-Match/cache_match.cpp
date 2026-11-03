@@ -16,6 +16,7 @@
 #include "global_page_data.hpp"
 #include "vcn_page_data.hpp"
 #include "submit_data.hpp"
+#include "pre15_video.hpp"
 
 using U64=uint64_t;
 static U64 cacheBase=0,slide=0;
@@ -46,7 +47,7 @@ static void normalizeKnown(const GlobalPageData::Entry& e) {
     std::array<unsigned char,4096> bytes{};
     if(rawRead(cacheBase+e.sharedOffset,bytes.data(),bytes.size()))throw std::runtime_error("known page unreadable");
     if(memcmp(bytes.data(),e.original,4096)==0)return;
-    if(memcmp(bytes.data(),e.patched,4096)!=0)throw std::runtime_error("known cache page has unknown bytes; no normalization");
+    if(memcmp(bytes.data(),e.patched,4096)!=0 && !(&e==&VCNPageData::Entries[4] && memcmp(bytes.data(),Pre15Video::PriorPage,4096)==0))throw std::runtime_error("known cache page has unknown bytes; no normalization");
     overlays.push_back({cacheBase+e.sharedOffset,e.original});
 }
 struct Page {std::array<unsigned char,4096> original{},patched{};std::array<bool,4096> touched{};};
@@ -147,7 +148,16 @@ int main(){try {
     auto video=std::make_unique<UserVideoDecodeResolver::Plan>();
     if(!UserVideoDecodeResolver::resolve(nativeRead,cacheBase,UserVideoDecodeData::findDevice(0x15e7),*video))throw std::runtime_error("video full-function or binding mismatch");
     unsigned videoCount=0;
-    for(unsigned i=0;i<std::size(video->patches);++i){if(i==0 || i==5)continue;const auto& e=video->patches[i];patch(cacheBase+e.offset,e.original,e.patched,e.size);++videoCount;}
+    for(unsigned i=0;i<std::size(video->patches);++i){
+        if(i==0 || i==5)continue;const auto& e=video->patches[i];
+        if(i==11){
+            if(e.offset<49 || e.size!=37 || memcmp(e.original,Pre15Video::Original+49,37))throw std::runtime_error("Main10 encoder location differs from verified parameter block");
+            std::array<unsigned char,138> native{};read(cacheBase+e.offset-49,native.data(),native.size());
+            if(memcmp(native.data(),Pre15Video::Original,native.size()))throw std::runtime_error("Main10 complete encoder function mismatch");
+            patch(cacheBase+e.offset-49,Pre15Video::Original,Pre15Video::Patched,native.size());
+        }else patch(cacheBase+e.offset,e.original,e.patched,e.size);
+        ++videoCount;
+    }
     U64 methodOffset=0;uint32_t diagnostic=0;
     if(!XianSubmitResolver::resolve(nativeRead,cacheBase,methodOffset,&diagnostic))throw std::runtime_error("SubmitGuard full-function/ABI/reference mismatch");
     UserSharedCache::Input input{nativeRead,{}};UserSharedCache::Image image;
@@ -171,7 +181,7 @@ int main(){try {
     }
     exact&=comparisons==16;
     printf("{\"type\":\"summary\",\"passed\":true,\"cache_uuid\":\"");hex(info->sharedCacheUUID,16);
-    printf("\",\"cache_base\":%llu,\"unslid_base\":%llu,\"slide\":%llu,\"metal_image_rva\":%llu,\"method_rva\":%llu,\"guard_rva\":%llu,\"page_count\":%zu,\"video_patch_count\":%u,\"surface_patch_count\":4,\"known_page_overlays\":%zu,\"function_start_records\":%u,\"data_in_code_records\":%u,\"symbol_records\":%u,\"raw_reads\":%u,\"raw_bytes\":%llu,\"identical_to_phase3_templates\":%s}\n",(unsigned long long)cacheBase,(unsigned long long)u64(header+224),(unsigned long long)slide,(unsigned long long)(image.address-cacheBase),(unsigned long long)methodOffset,(unsigned long long)(cave.address-cacheBase),pages.size(),videoCount,overlays.size(),cave.functionStarts,cave.dataRecords,cave.symbols,rawReads,(unsigned long long)rawBytes,exact?"true":"false");
+    printf("\",\"cache_base\":%llu,\"unslid_base\":%llu,\"slide\":%llu,\"metal_image_rva\":%llu,\"method_rva\":%llu,\"guard_rva\":%llu,\"page_count\":%zu,\"video_patch_count\":%u,\"surface_patch_count\":4,\"known_page_overlays\":%zu,\"function_start_records\":%u,\"data_in_code_records\":%u,\"symbol_records\":%u,\"raw_reads\":%u,\"raw_bytes\":%llu,\"identical_to_current_templates\":%s}\n",(unsigned long long)cacheBase,(unsigned long long)u64(header+224),(unsigned long long)slide,(unsigned long long)(image.address-cacheBase),(unsigned long long)methodOffset,(unsigned long long)(cave.address-cacheBase),pages.size(),videoCount,overlays.size(),cave.functionStarts,cave.dataRecords,cave.symbols,rawReads,(unsigned long long)rawBytes,exact?"true":"false");
     for(const auto& [address,p]:pages){printf("{\"type\":\"page\",\"shared_offset\":%llu,\"original\":\"",(unsigned long long)(address-cacheBase));hex(p.original.data(),4096);printf("\",\"patched\":\"");hex(p.patched.data(),4096);puts("\"}");}
     return 0;
 }catch(const std::exception& e){fprintf(stderr,"REJECTED: %s\n",e.what());return 10;}}
