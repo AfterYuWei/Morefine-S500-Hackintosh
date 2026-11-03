@@ -14,6 +14,6 @@
 
 解压源码 ZIP 后设置 `CLANG` 与 `SDKROOT`，依次运行 `build-local.py` 和 `package-kext.py`。固定 26 个 C++ 单元，打包脚本使用随附的 `bundle-info.plist`。编译器和系统 SDK 需自行准备，不会安装驱动。
 
-固定依赖为 Lilu `0515f40b7f2a096adc85e832a4c6104fbd07f936` 与 MacKernelSDK `7af1933c27aefcbdf4809ee44478829aad30f9c1`。GLDualQuadFix 可共享该依赖目录。0.9.1 核心和 0.3.5 插件的源码包经独立解压重建，整个签名组件均与分发二进制逐字节一致。新版本仍待重启与应用验收。
+固定依赖为 Lilu `0515f40b7f2a096adc85e832a4c6104fbd07f936` 与 MacKernelSDK `7af1933c27aefcbdf4809ee44478829aad30f9c1`。GLDualQuadFix 可共享该依赖目录。0.9.1 核心和 0.3.5 插件的源码包经独立解压重建，整个签名组件均与分发二进制逐字节一致。新版本已通过重启加载、页面核验和用户初步软件使用反馈；Main10 硬件/像素验收及长期稳定性未验证。
 
 渲染及只读解析器参考 [steve12311/NootedRed pre-release.9 固定提交](https://github.com/steve12311/NootedRed/tree/ac1a08e234b0f0c5391217746d0a72b0375e6c91)；本地内核采用全局原生页面校验桥接，运行时仅接受已知实现的兼容布局。实现、许可与验证范围见各目录及 [当前验证摘要](../docs/current-validation.json)。

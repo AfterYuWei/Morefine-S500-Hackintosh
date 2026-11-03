@@ -1,6 +1,6 @@
 {
   "date": "2026-11-03",
-  "state": "PRE15_BACKPORT_INSTALLED_PENDING_REBOOT",
+  "state": "PRE15_BACKPORT_BOOT_AND_INITIAL_SOFTWARE_ACCEPTANCE_PASSED",
   "system": {
     "macOS": "26.7.1",
     "build": "25G241",
@@ -28,10 +28,24 @@
     "sha256": "fbcb84330c8c5534236453e14116050942e25ad5d11665a3edf07e175700bede"
   },
   "runtime": {
-    "candidate_loaded": false,
-    "reboot_performed": false,
-    "new_GL_Metal_video_pages_verified_after_reboot": false,
-    "new_application_and_Main10_hardware_validation": false
+    "candidate_loaded": true,
+    "reboot_performed": true,
+    "agent_performed_reboot": false,
+    "boot_time": "2026-11-03 21:15:13 +08:00",
+    "report_time": "2026-11-03 21:17:34 +08:00",
+    "expected_loaded_UUIDs": true,
+    "GL_conditional_DualQuad_and_SE_CU_patched": true,
+    "cache_template_pages": 16,
+    "SubmitGuard_branch_and_RX": true,
+    "driver_written_bitmaps": {
+      "image_proofs": 3,
+      "Metal_applied": 62,
+      "video_applied": 1023
+    },
+    "user_feedback_exact": "软件正常",
+    "initial_software_acceptance": true,
+    "individual_app_actions_and_test_duration_recorded": false,
+    "Main10_hardware_encoding_or_pixel_validation": false
   },
   "offline_validation": {
     "constructors_and_static_analysis": true,
@@ -101,7 +115,7 @@
     "scope": "Historical 0.3.4 results; not validation of the new 0.3.5 payloads."
   },
   "limits": [
-    "New code is installed but not yet boot-validated.",
+    "Boot and code-page validation passed; the user reported software normal. Individual application operations and test durations were not recorded.",
     "Main10 hardware encoding, decoded pixel comparisons and sustained performance remain unverified.",
     "Only Darwin 25.6 and single 1002:15e7 supported; no wider pre15 architecture/system/device migration.",
     "Sleep/wake, DRM, other applications and long-term stability remain unverified."

@@ -1,6 +1,6 @@
 # 图形适配
 
-NootedRed 0.9.1 本地修订负责 AMD 核显兼容与 VCN 试验桥接，GLDualQuadFix 0.3.5 提供全局 OpenGL、Metal 和 AMD VA 页面修补。本版已部署并完成离线检查，待重启验证；目标范围仍为 macOS 26.7.1 / 25G241、Darwin 25.6 与单核显 `1002:15e7`。新增条件 DualQuad、SE/CU 与实验性 Main10 的范围见 [pre15 合入说明](pre15-backport.md)。
+NootedRed 0.9.1 本地修订负责 AMD 核显兼容与 VCN 试验桥接，GLDualQuadFix 0.3.5 提供全局 OpenGL、Metal 和 AMD VA 页面修补。2026-11-03 重启加载与全部目标页面已核验，用户反馈“软件正常”，初步使用验证通过；具体应用动作、Main10 实际编码与长期稳定性未验证。范围仍为 macOS 26.7.1 / 25G241、Darwin 25.6 与单核显 `1002:15e7`。新增条件 DualQuad、SE/CU 与实验性 Main10 的范围见 [pre15 合入说明](pre15-backport.md)。
 
 ## 渲染与运行时适配
 
