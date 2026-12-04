@@ -401,9 +401,9 @@
 				<key>Arch</key>
 				<string>x86_64</string>
 				<key>BundlePath</key>
-				<string>NootedRed-Tahoe.kext</string>
+				<string>NootedRed-v090-Tahoe.kext</string>
 				<key>Comment</key>
-				<string>NootedRed 0.9.1 local pre15 backport; engine allocation/rel32 checks; Main10 trial</string>
+				<string>NootedRed v0.9.0 (89090e3); DisplayFix and VideoFix</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
@@ -419,27 +419,9 @@
 				<key>Arch</key>
 				<string>x86_64</string>
 				<key>BundlePath</key>
-				<string>GLDualQuadFix.kext</string>
+				<string>RealtekRTL8111-3.0.0.kext</string>
 				<key>Comment</key>
-				<string>GLDualQuadFix 0.3.5; conditional DualQuad + SE/CU; Main10 trial; global signed pages</string>
-				<key>Enabled</key>
-				<true/>
-				<key>ExecutablePath</key>
-				<string>Contents/MacOS/GLDualQuadFix</string>
-				<key>MaxKernel</key>
-				<string>25.6.99</string>
-				<key>MinKernel</key>
-				<string>25.6.0</string>
-				<key>PlistPath</key>
-				<string>Contents/Info.plist</string>
-			</dict>
-			<dict>
-				<key>Arch</key>
-				<string>x86_64</string>
-				<key>BundlePath</key>
-				<string>RealtekRTL8111.kext</string>
-				<key>Comment</key>
-				<string>RealtekRTL8111.kext 2.4.2</string>
+				<string>RealtekRTL8111 3.0.0 RELEASE (build 3.0.4)</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
@@ -455,9 +437,9 @@
 				<key>Arch</key>
 				<string>x86_64</string>
 				<key>BundlePath</key>
-				<string>LucyRTL8125Ethernet.kext</string>
+				<string>LucyRTL8125Ethernet-1.2.4.kext</string>
 				<key>Comment</key>
-				<string>LucyRTL8125Ethernet.kext 1.2.300</string>
+				<string>LucyRTL8125Ethernet 1.2.4 RELEASE (build 1.2.400)</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
@@ -509,49 +491,13 @@
 				<key>Arch</key>
 				<string>x86_64</string>
 				<key>BundlePath</key>
-				<string>AirportItlwm-Tahoe.kext</string>
-				<key>Comment</key>
-				<string>AX200 Tahoe native Wi-Fi: jzrodriguez98/itlwm 1.1.0 Release (kext 2.4.1)</string>
-				<key>Enabled</key>
-				<true/>
-				<key>ExecutablePath</key>
-				<string>Contents/MacOS/AirportItlwm</string>
-				<key>MaxKernel</key>
-				<string>25.99.99</string>
-				<key>MinKernel</key>
-				<string>25.0.0</string>
-				<key>PlistPath</key>
-				<string>Contents/Info.plist</string>
-			</dict>
-			<dict>
-				<key>Arch</key>
-				<string>x86_64</string>
-				<key>BundlePath</key>
 				<string>IntelBluetoothFirmware.kext</string>
 				<key>Comment</key>
-				<string>IntelBluetoothFirmware.kext 2.5.2 RELEASE; AX200 Tahoe BLE connection fix</string>
+				<string>IntelBluetoothFirmware.kext 2.5.3 RELEASE (lshbluesky)</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
 				<string>Contents/MacOS/IntelBluetoothFirmware</string>
-				<key>MaxKernel</key>
-				<string>25.99.99</string>
-				<key>MinKernel</key>
-				<string>24.0.0</string>
-				<key>PlistPath</key>
-				<string>Contents/Info.plist</string>
-			</dict>
-			<dict>
-				<key>Arch</key>
-				<string>x86_64</string>
-				<key>BundlePath</key>
-				<string>IntelBTPatcher.kext</string>
-				<key>Comment</key>
-				<string>IntelBTPatcher.kext 2.5.2 RELEASE; AX200 Tahoe BLE connection fix</string>
-				<key>Enabled</key>
-				<true/>
-				<key>ExecutablePath</key>
-				<string>Contents/MacOS/IntelBTPatcher</string>
 				<key>MaxKernel</key>
 				<string>25.99.99</string>
 				<key>MinKernel</key>
@@ -574,6 +520,60 @@
 				<string>25.99.99</string>
 				<key>MinKernel</key>
 				<string>24.0.0</string>
+				<key>PlistPath</key>
+				<string>Contents/Info.plist</string>
+			</dict>
+			<dict>
+				<key>Arch</key>
+				<string>x86_64</string>
+				<key>BundlePath</key>
+				<string>BTLEAdvFixup.kext</string>
+				<key>Comment</key>
+				<string>BTLEAdvFixup v0.7.0-beta.2 (Tahoe test EFI)</string>
+				<key>Enabled</key>
+				<true/>
+				<key>ExecutablePath</key>
+				<string>Contents/MacOS/BTLEAdvFixup</string>
+				<key>MaxKernel</key>
+				<string>25.99.99</string>
+				<key>MinKernel</key>
+				<string>25.0.0</string>
+				<key>PlistPath</key>
+				<string>Contents/Info.plist</string>
+			</dict>
+			<dict>
+				<key>Arch</key>
+				<string>x86_64</string>
+				<key>BundlePath</key>
+				<string>ForbiddenItlwm.kext</string>
+				<key>Comment</key>
+				<string>ForbiddenItlwm v0.7.0-beta.2 (Tahoe test EFI)</string>
+				<key>Enabled</key>
+				<true/>
+				<key>ExecutablePath</key>
+				<string>Contents/MacOS/ForbiddenItlwm</string>
+				<key>MaxKernel</key>
+				<string>25.99.99</string>
+				<key>MinKernel</key>
+				<string>25.0.0</string>
+				<key>PlistPath</key>
+				<string>Contents/Info.plist</string>
+			</dict>
+			<dict>
+				<key>Arch</key>
+				<string>x86_64</string>
+				<key>BundlePath</key>
+				<string>RyzenHV.kext</string>
+				<key>Comment</key>
+				<string>RyzenHV 0.7.8 with sleep/wake PR #12 (031cb54)</string>
+				<key>Enabled</key>
+				<true/>
+				<key>ExecutablePath</key>
+				<string>Contents/MacOS/RyzenHV</string>
+				<key>MaxKernel</key>
+				<string></string>
+				<key>MinKernel</key>
+				<string></string>
 				<key>PlistPath</key>
 				<string>Contents/Info.plist</string>
 			</dict>
@@ -1364,10 +1364,10 @@
 				AAAAAAAAAAAAAAAAAAA=
 				</data>
 				<key>boot-args</key>
-				<string>-no_compat_check revpatch=cpuname,sbvmm -amfipassbeta -XianVCNEncodeTrial</string>
+				<string>-no_compat_check revpatch=cpuname,sbvmm -amfipassbeta -NRedDisplayFix -NRedVideoFix rhv_enable_svm=1 rhv_hv=1 rhv_selftest=1 -btleadv</string>
 				<key>csr-active-config</key>
 				<data>
-				AAAAAA==
+				QwoAAA==
 				</data>
 				<key>prev-lang:kbd</key>
 				<string>en-US:0</string>

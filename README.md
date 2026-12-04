@@ -1,6 +1,6 @@
 # Morefine S500+ Hackintosh
 
-适用于 Morefine S500+ 的 macOS Tahoe EFI，基于 OpenCore 1.0.8 RELEASE，包含 AMD 核显、Intel AX200 无线、USB 映射及电源管理配置。
+Morefine S500+ 的 macOS Tahoe EFI，基于 **OpenCore 1.0.8 RELEASE**。当前版本包含 AMD 核显驱动、Intel AX200 Wi‑Fi 和蓝牙、两块 Realtek 有线网卡、USB 映射及 AMD 电源管理。
 
 ## 硬件与系统
 
@@ -9,30 +9,28 @@
 | 主机 | Morefine S500+ |
 | 处理器 | AMD Ryzen 7 5825U，8 核 16 线程 |
 | 核显 | AMD 集成显卡，PCI ID `1002:15e7` |
-| 无线网卡 | Intel AX200 |
+| Wi‑Fi / 蓝牙 | Intel AX200 |
+| 有线网卡 | Realtek RTL8111、RTL8125 |
 | 存储 | NVMe SSD |
 | SMBIOS | `iMacPro1,1` |
 | 验证系统 | macOS 26.7.1 / 25G241，Darwin 25.6.0 |
-| 引导版本 | OpenCore 1.0.8 RELEASE |
 
 ## 功能状态
 
-| 功能 | 状态与说明 |
+| 功能 | 本机验证情况 |
 | --- | --- |
-| 固态独立启动 | 已验证 |
-| 图形引导菜单 | 已配置 OpenCanopy / GoldenGate，菜单超时 5 秒 |
-| 核显驱动 | NootedRed 0.9.1 本地 pre15 合入版已通过重启加载验证 |
-| OpenGL / Metal 修补 | GLDualQuadFix 0.3.5 的条件 DualQuad、SE/CU、Metal/视频页面及提交防护已确认生效，用户反馈软件正常 |
-| Wi-Fi | 已配置 AX200 对应 AirportItlwm 2.4.1 |
-| 蓝牙 | 2.5.2 已加载；键盘连接与短时音频采样通过，距离及长期稳定性未验证 |
-| USB | 已配置 USBToolBox 与本机 UTBMap |
-| NVMe 电源管理 | NVMeFix 已验证加载，已观察到 APST 与 NVMePMProxy |
-| CPU 电源与监控 | AMD 电源驱动及 SMC 插件已验证加载，可读取监控数据 |
-| 3.5mm 音频 | 未配置 |
-| 视频编码 | 保留 VCN 试验路径；Main10 参数页已生效，实际 10 位编码与像素回读未验证。此前 H.264 / HEVC 短时像素对照仍属于旧版 |
-| 睡眠唤醒、DRM、连续互通 | 未验证 |
+| OpenCore 引导 | 发布版已写入 SSD。107 个 EFI 文件回读、配置校验及 FAT32 复检通过，SSD 独立启动待重启验证 |
+| SD 测试启动 | 同一组 Kext 已从 OpenCore DEBUG 的 SD EFI 启动，16 个带可执行文件的 Kext 均与加载 UUID 一致 |
+| 图形启动菜单 | OpenCanopy / GoldenGate 已配置 |
+| 核显 | NootedRed v0.9.0 本机构建已确认加载。视频编码、像素回读和长期应用回归待验证 |
+| Wi‑Fi 与蓝牙 | SD 会话下 AX200 已联网，蓝牙与连续互通补丁已加载 |
+| 通用剪贴板 | SD 会话下 iPad → Mac、Mac → iPad 均实测通过 |
+| 隔空投送 | 已观察到 AWDL 在 149 信道双向收发，文件完整传输待验证 |
+| 有线网络 | 两个驱动均已加载，RTL8125 端口观察到 1 Gbps 链路 |
+| USB、NVMe 与 CPU 电源管理 | USB 映射已配置，NVMeFix 和 AMD CPU 电源管理与传感器插件已加载 |
+| 3.5mm 音频、休眠与 DRM | 3.5mm 音频未配置，休眠与 DRM 待实测 |
 
-蓝牙音频在 ATK 与 Logitech 无线接收器同时使用时曾出现明显断续，单接收器对照基本顺畅。存在此问题时可使用有线外设或单接收器组合。CPU 监控读数精度、实际节能效果及长期稳定性尚未完成验证。
+在本机实际环境中，AX200 在 `CN` 地区把 149 标为被动信道。附近缺少 149–161 信标时曾回到 6，出现 iPad 能发现 Mac、投送停在等待中的情况。后续已观察到 149 信道和直连收发。 [上游信道排查](https://github.com/retropineaple/ForbiddenItlwm/blob/v0.7.0-beta.2/docs/TROUBLESHOOTING.md) · [验证摘要](docs/current-validation.json)
 
 ## 主要组件
 
@@ -40,82 +38,47 @@
 | --- | --- | --- |
 | Lilu | 1.7.2 | 补丁框架 |
 | VirtualSMC | 1.3.8 | SMC 兼容 |
-| NootedRed-Tahoe | 0.9.1，本地 pre15 合入版 | AMD 核显兼容、引擎分配失败处理与实验性 Main10 宣告 |
-| GLDualQuadFix | 0.3.5 | 全局渲染、条件 DualQuad、SE/CU、Scratch、提交防护与 Main10 参数修正 |
+| NootedRed | v0.9.0，`89090e3` | AMD 核显、DisplayFix 与 VideoFix |
 | AMFIPass | 1.4.1 | Tahoe 签名兼容 |
 | RestrictEvents | 1.1.6 | 系统兼容与 CPU 名称配置 |
 | AppleMCEReporterDisabler | 1.2 | AMD 平台兼容 |
-| AirportItlwm-Tahoe | 2.4.1 | AX200 Wi-Fi |
-| IntelBluetoothFirmware | 2.5.2 | Intel 蓝牙固件 |
-| IntelBTPatcher | 2.5.2 | Intel 蓝牙兼容 |
-| BlueToolFixup | 2.7.2 | 蓝牙框架兼容 |
-| LucyRTL8125Ethernet | 1.2.3 | Realtek RTL8125 网卡驱动 |
-| RealtekRTL8111 | 2.4.2 | Realtek RTL8111 网卡驱动 |
-| USBToolBox | 1.2.0 | USB 映射框架 |
-| UTBMap | 1.1 | 本机 USB 端口映射 |
+| ForbiddenItlwm | 0.7.0-beta.2 | AX200 Wi‑Fi 与 AWDL |
+| BTLEAdvFixup | 0.9.11 | Intel 低功耗蓝牙广播 |
+| IntelBluetoothFirmware | 2.5.3 | lshbluesky 分支的 Intel 蓝牙固件 |
+| BlueToolFixup | 2.7.2 | macOS 蓝牙框架兼容 |
+| RealtekRTL8111 | 3.0.0，包内 3.0.4 | Realtek 千兆网卡 |
+| LucyRTL8125Ethernet | 1.2.4，包内 1.2.400 | Realtek 2.5GbE 网卡 |
+| USBToolBox / UTBMap | 1.2.0 / 1.1 | USB 映射框架和本机端口表 |
 | NVMeFix | 1.1.3 | NVMe 电源管理 |
-| AMDRyzenCPUPowerManagement | 0.7.2 | AMD CPU 电源管理与数据采集 |
-| SMCAMDProcessor | 1.0.1 | AMD CPU 的 SMC 传感器插件 |
+| AMDRyzenCPUPowerManagement / SMCAMDProcessor | 0.7.2f1 发布包 | AMD CPU 电源管理与 SMC 传感器 |
+| RyzenHV | 0.7.8，`031cb54` | AMD 虚拟化，包含 PR #12 的睡眠和时钟改动 |
 
-AX200 Wi-Fi 使用 jzrodriguez98/itlwm `1.1.0` 发布包，蓝牙组件使用 lshbluesky 维护分支 `2.5.2`。各组件的固定来源见 [第三方组件说明](Sources/Kext-Addons)。
-
-## 图形适配
-
-NootedRed 提供核显兼容，GLDualQuadFix 0.3.5 在原生签名页验证之后处理全局 GL / Metal / VA 页面。保留原生同步、ComputeScratch、SubmitGuard 和运行时缓存布局适配，并选择性合入 pre15 的本机适用改动。2026-11-03 重启后已确认两个新驱动、GL 修正、16 个缓存页及运行时执行位图，用户反馈“软件正常”，本轮初步验证通过。具体应用操作和时长未逐项记录，Main10 实际编码与长期稳定性未验证。范围及记录见 [pre15 合入说明](docs/pre15-backport.md)。
-
-自动适配限于同一 Apple 映像身份、相同 ABI 与完整代码页保持一致的兼容缓存搬移，仍要求 Darwin 25.6 和单核显 `1002:15e7`。其他实现、不同真实缓存版本及长期稳定性需独立验证。
-
-系统卷中的 CoreMedia 偏好不包含在 EFI 中，需与驱动配置分开维护。实现与兼容范围见 [图形说明](docs/graphics.md)，验证记录见 [状态摘要](docs/current-validation.json)。
+各组件的发布来源和散列见 [第三方组件说明](Sources/Kext-Addons)。图形核心及更早的独立 GLDualQuadFix 配置见 [图形说明](docs/graphics.md)。
 
 ## 使用方法
 
-1. 下载或克隆本仓库，使用 `EFI/` 目录，并保留原有可启动 EFI 的备份。
-2. 使用 GenSMBIOS 等工具为 `iMacPro1,1` 生成自己的身份信息，在 `EFI/OC/config.plist` 的 `PlatformInfo/Generic` 中填写 SystemSerialNumber、MLB、SystemUUID 和六字节 ROM。仓库中的这些字段已留空或置零。
-3. 根据实际硬件核对驱动、USB 映射和内核补丁，使用 OpenCore 1.0.8 对应的 `ocvalidate` 校验配置。本机专属的 PVE 设备路径未公开，`Misc/Entries` 留空；需要 PVE 时自行添加对应磁盘入口。
-4. 将 `EFI/` 复制到测试 U 盘的 EFI 分区，验证启动后再部署到目标磁盘。
-5. 进入系统后运行 [检查当前EFI.command](Tools/GLDualQuadFix/检查当前EFI.command)，检查驱动版本、图形修补状态和驱动实际写入的运行时执行位图。报告保存在工具目录下的 `Reports/`，由 Git 忽略。
-
-配置保留 `-XianVCNEncodeTrial`，用于当前核心和 21 项 AMD VA 页面补丁的组合；具体范围见 [图形说明](docs/graphics.md)。这仍是本机试验修订。
-
-本配置以以上硬件与系统版本为验证范围。其他机型、显卡或 macOS 构建需要独立适配。
+1. 备份现有 EFI。下载或克隆仓库，使用 [EFI/](EFI) 目录。
+2. 在 `EFI/OC/config.plist` 的 `PlatformInfo/Generic` 填写自己机器的 SystemSerialNumber、MLB、SystemUUID 和六字节 ROM。公开版已清除本机身份和 PVE 磁盘专用入口。
+3. 核对自己的硬件、USB 映射和内核补丁，用 OpenCore 1.0.8 的 `ocvalidate` 检查配置。图形配置保留原有 SIP 设置 `430A0000`，会放宽部分 SIP 保护。
+4. 先在备用 U 盘或 SD 卡启动验证，再更新 SSD。`Kernel/Add` 中使用 ForbiddenItlwm 和 BTLEAdvFixup，保留 IntelBluetoothFirmware 与 BlueToolFixup。
+5. 启动后用 `kmutil showloaded` 查看驱动。以实际 Wi‑Fi 连接、跨设备粘贴和文件传输结果验收连续互通功能。 [ForbiddenItlwm 安装说明](https://github.com/retropineaple/ForbiddenItlwm/blob/v0.7.0-beta.2/docs/INSTALL.md)
 
 ## 目录说明
 
 | 目录 | 内容 |
 | --- | --- |
-| [EFI](EFI) | OpenCore、ACPI、UEFI 驱动、kext、图形资源及配置 |
-| [Sources](Sources) | 本地修订源码、构建脚本与组件来源 |
-| [Tools](Tools) | 图形修补与附加驱动检查工具 |
-| [docs](docs) | 图形、电源管理说明与验证摘要 |
-| [LICENSES](LICENSES) | 第三方许可证与来源说明 |
+| [EFI](EFI) | OpenCore、ACPI、UEFI 驱动、Kext 和配置 |
+| [Sources](Sources) | 当前源码来源及历史本地修订源码 |
+| [Tools](Tools) | 附加驱动和历史图形修订的检查工具 |
+| [docs](docs) | 验证摘要、EFI 文件散列及历史图形说明 |
+| [LICENSES](LICENSES) | 第三方许可与来源说明 |
 
 ## 参考与致谢
 
-本 EFI 使用以下项目的组件和维护成果，原有署名与许可证保留于对应源码及许可文件中。
+- 引导、资源和配置参考来自 OpenCorePkg、OcBinaryData、Dortania 和 AMD Vanilla。 [OpenCorePkg](https://github.com/acidanthera/OpenCorePkg) · [OcBinaryData](https://github.com/acidanthera/OcBinaryData) · [Dortania 指南](https://dortania.github.io/OpenCore-Install-Guide/) · [AMD Vanilla](https://github.com/AMD-OSX/AMD_Vanilla)
+- 核显工作源自 ChefKissInc/NootedRed 和 steve12311 的维护分支。 [ChefKissInc/NootedRed](https://github.com/ChefKissInc/NootedRed) · [v0.9.0](https://github.com/steve12311/NootedRed/releases/tag/v0.9.0)
+- 补丁框架、SMC、NVMe 兼容及构建依赖来自 Acidanthera，AMFIPass 使用 OCLP 分发的 dhinakg 组件，AppleMCEReporterDisabler 保留 XLNC 署名。 [Lilu](https://github.com/acidanthera/Lilu) · [VirtualSMC](https://github.com/acidanthera/VirtualSMC) · [RestrictEvents](https://github.com/acidanthera/RestrictEvents) · [NVMeFix](https://github.com/acidanthera/NVMeFix) · [MacKernelSDK](https://github.com/acidanthera/MacKernelSDK) · [OpenCore Legacy Patcher](https://github.com/dortania/OpenCore-Legacy-Patcher)
+- Intel 无线与蓝牙组件来自 ForbiddenItlwm、OpenIntelWireless、lshbluesky 及 Acidanthera。 [ForbiddenItlwm](https://github.com/retropineaple/ForbiddenItlwm) · [itlwm](https://github.com/OpenIntelWireless/itlwm) · [IntelBluetoothFirmware](https://github.com/OpenIntelWireless/IntelBluetoothFirmware) · [lshbluesky 分支](https://github.com/lshbluesky/IntelBluetoothFirmware) · [BrcmPatchRAM](https://github.com/acidanthera/BrcmPatchRAM)
+- 多谢 Mieze、USBToolBox、trulyspinach、OverlordDev 和 quangnguyenn98 的驱动与工具。 [RTL8111](https://github.com/Mieze/RTL8111_driver_for_OS_X) · [RTL8125](https://github.com/Mieze/LucyRTL8125Ethernet) · [USBToolBox](https://github.com/USBToolBox/kext) · [AMD CPU 插件](https://github.com/trulyspinach/SMCAMDProcessor) · [RyzenHV PR #12](https://github.com/OverlordDev/ryzen-hypervisor.framework/pull/12)
 
-| 项目 / 作者 | 在本配置中的作用 |
-| --- | --- |
-| [acidanthera/OpenCorePkg](https://github.com/acidanthera/OpenCorePkg) | OpenCore、OpenRuntime、macserial、ocvalidate 与配置文档 |
-| [acidanthera/OcBinaryData](https://github.com/acidanthera/OcBinaryData) | OpenCore 相关二进制驱动与资源参考 |
-| [AMD-OSX/AMD_Vanilla](https://github.com/AMD-OSX/AMD_Vanilla) | AMD 内核补丁；感谢 algrey、XLNC、CaseySJ、Visual、Zormeister、Goldfish64、laobamac 等贡献者，具体署名保留于配置注释 |
-| [ChefKissInc/NootedRed](https://github.com/ChefKissInc/NootedRed) | AMD APU 核显支持及问题讨论 |
-| [steve12311/NootedRed](https://github.com/steve12311/NootedRed) | 本地核心基线与 `pre-release.9` 渲染 / 缓存匹配参考 |
-| [acidanthera/Lilu](https://github.com/acidanthera/Lilu)、[VirtualSMC](https://github.com/acidanthera/VirtualSMC)、[RestrictEvents](https://github.com/acidanthera/RestrictEvents) | 基础补丁框架、SMC 与兼容性处理 |
-| [acidanthera/MacKernelSDK](https://github.com/acidanthera/MacKernelSDK) | 本地驱动构建所需 SDK 头文件与库 |
-| [acidanthera/NVMeFix](https://github.com/acidanthera/NVMeFix) | 第三方 NVMe 电源管理 |
-| [trulyspinach/SMCAMDProcessor](https://github.com/trulyspinach/SMCAMDProcessor) 及其贡献者 | AMDRyzenCPUPowerManagement、SMCAMDProcessor 与 AMD Power Gadget |
-| [OpenIntelWireless/itlwm](https://github.com/OpenIntelWireless/itlwm) | Intel Wi-Fi / AirportItlwm |
-| [OpenIntelWireless/IntelBluetoothFirmware](https://github.com/OpenIntelWireless/IntelBluetoothFirmware) | Intel 蓝牙固件与补丁 |
-| [lshbluesky/IntelBluetoothFirmware](https://github.com/lshbluesky/IntelBluetoothFirmware) | 当前 2.5.2 蓝牙维护分支 |
-| [jzrodriguez98/itlwm](https://github.com/jzrodriguez98/itlwm) | 当前 Tahoe AirportItlwm 发布分支 |
-| [acidanthera/BrcmPatchRAM](https://github.com/acidanthera/BrcmPatchRAM) | BlueToolFixup |
-| [dortania/OpenCore-Legacy-Patcher](https://github.com/dortania/OpenCore-Legacy-Patcher) / dhinakg | AMFIPass 1.4.1 包来源与相关签名兼容工作 |
-| [USBToolBox/kext](https://github.com/USBToolBox/kext)、[USBToolBox/tool](https://github.com/USBToolBox/tool) | USB 映射框架与工具 |
-| [Mieze/RTL8111_driver_for_OS_X](https://github.com/Mieze/RTL8111_driver_for_OS_X)、[Mieze/LucyRTL8125Ethernet](https://github.com/Mieze/LucyRTL8125Ethernet) | Realtek 有线网卡驱动 |
-| XLNC | 当前 AppleMCEReporterDisabler 包内保留的作者署名 |
-| [corpnewt/GenSMBIOS](https://github.com/corpnewt/GenSMBIOS) | SMBIOS 身份生成工具 |
-| [Dortania OpenCore Install Guide](https://dortania.github.io/OpenCore-Install-Guide/) | OpenCore / AMD 配置参考资料 |
-
-## 许可证与源码
-
-各组件遵循各自的原始许可证，详见 [LICENSES](LICENSES)。NootedRed 派生部分遵循 **Thou Shalt Not Profit License 1.5**，包含非商业分发条件，并保留 AMD 固件声明。完整维护源码与固定依赖见 [Sources](Sources)。
+各组件沿用各自的许可证和署名。 [许可证](LICENSES) · [源码与构建](Sources)

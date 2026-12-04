@@ -1,8 +1,16 @@
 # 图形适配
 
+## 当前 v0.9.0 构建
+
+EFI 中的 NootedRed 取自 steve12311/NootedRed v0.9.0 提交 `89090e3`，使用本地 x86_64 构建。`-NRedDisplayFix` 启用原生 RB+ 双源混合和 OpenGL/Metal 拓扑修正，`-NRedVideoFix` 启用上游 VCN 与 VP9 路径。当前 EFI 使用 NootedRed 内置图形修补。 [正式版发布说明](https://github.com/steve12311/NootedRed/releases/tag/v0.9.0)
+
+macOS 26.7.1 (`25G241`) 上，SD 会话加载了预期的 NootedRed UUID `661A8418-0112-37A9-934C-E3EFD68D7AF8`。同一二进制已写入 SSD 的 RELEASE EFI，SSD 待重启验收。实际视频编码、像素回读和长期应用回归待验证。 [构建来源](../Sources) · [当前验证摘要](current-validation.json)
+
+## pre15 历史配置
+
 NootedRed 0.9.1 本地修订负责 AMD 核显兼容与 VCN 试验桥接，GLDualQuadFix 0.3.5 提供全局 OpenGL、Metal 和 AMD VA 页面修补。2026-11-03 重启加载与全部目标页面已核验，用户反馈“软件正常”，初步使用验证通过；具体应用动作、Main10 实际编码与长期稳定性未验证。范围仍为 macOS 26.7.1 / 25G241、Darwin 25.6 与单核显 `1002:15e7`。新增条件 DualQuad、SE/CU 与实验性 Main10 的范围见 [pre15 合入说明](pre15-backport.md)。
 
-## 渲染与运行时适配
+### 渲染与运行时适配
 
 | 项目 | 行为 |
 | --- | --- |
@@ -15,16 +23,16 @@ NootedRed 0.9.1 本地修订负责 AMD 核显兼容与 VCN 试验桥接，GLDual
 
 SubmitGuard 使用现有可执行映像留白，入口和守卫通过相对跳转连接；入口须等待同一 vnode 与代次的映像证明及守卫页就绪。没有进程名白名单、私有 COW、进程签名放行或系统缓存磁盘改写。无锁资源时保留原静态渲染/视频基线，停用自动适配与 SubmitGuard。
 
-## 视频试验
+### 视频试验
 
-当前配置保留 `-XianVCNEncodeTrial`：NootedRed 中的试验桥接与 GLDualQuadFix 中原有 21 项 AMD VA 页面修改配套使用，AppleGVA 选择和额外 PSP 改动保持原生。2026-10-22 曾完成 H.264 720p/1080p 与 HEVC 1080p 的短时硬件选择、8 帧输出及已知图案像素对照；另有实际 UU HEVC 会话产帧记录。UU 的 HEVC 额外排队、低延迟与长期稳定性仍未解决或验证，不将短样本当作持续性能保证。
+历史配置使用 `-XianVCNEncodeTrial`，将 NootedRed 的试验桥接与 GLDualQuadFix 的 21 项 AMD VA 页面修改配合使用。2026-10-22 完成 H.264 720p/1080p 与 HEVC 1080p 的短时硬件选择、8 帧输出及已知图案像素对照，并记录了实际 UU HEVC 会话产帧。UU 的 HEVC 额外排队、低延迟与长期稳定性仍待解决或验证。
 
-2026-10-25 更新保留相同核心与 21 项视频载荷，仅验证了当前启动的页面、运行时路径和 Edge 原视频基本使用，未重复测量全部编码/解码模式。公开配置包含此试验参数；更换核心时必须同时审查页面桥接与配置。
+2026-10-25 更新使用相同核心与 21 项视频载荷，验证范围为当时的启动页面、运行时路径和 Edge 原视频基本使用。
 
-## 0.3.4 历史验证
+### 0.3.4 历史验证
 
 2026-10-25 本机已从 SSD 重启进入 0.3.4：两个映像证明均确认，16 个缓存模板、GL、SubmitGuard 跳转与 RX 权限符合预期；驱动写入的 Metal/视频执行位图完整。一次小型 Metal 命令缓冲的 64 项整数输出与 CPU 参考一致，用户确认 QQ/Codex、网易云原歌单和 Edge 原视频均正常。所选启动后签名/GPU 日志无匹配错误或对应新诊断报告。
 
-这是本机当前缓存的初步验收。用户逐项操作时长、实际 Scratch 分配与命令尾写入未直接插桩；其他真实缓存布局、睡眠唤醒及长期稳定性尚未验证。合成布局迁移测试不等于另一真实 macOS 版本通过。
+这次初步验收覆盖当时的本机缓存。用户逐项操作时长、实际 Scratch 分配及命令尾写入未直接测量，其他真实缓存布局、睡眠唤醒和长期稳定性也待验证。
 
-源码见 [GLDualQuadFix](../Sources/GLDualQuadFix)。[检查当前EFI](../Tools/GLDualQuadFix/检查当前EFI.command) 检查实际运行状态；[只读缓存匹配工具](../Tools/CacheMatch/检查动态缓存匹配.command) 生成维护审查材料，不安装驱动。指纹与验证范围见 [状态摘要](current-validation.json)。
+历史源码与工具见 [GLDualQuadFix](../Sources/GLDualQuadFix) 和 [缓存匹配工具](../Tools/CacheMatch/检查动态缓存匹配.command)。 [pre15 历史验证摘要](https://github.com/AfterYuWei/Morefine-S500-Hackintosh/blob/5a0b70ae1683b56c3c169efd2433c3d34cd4532c/docs/current-validation.json)
