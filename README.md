@@ -12,14 +12,14 @@ Morefine S500+ 的 macOS Tahoe EFI，基于 **OpenCore 1.0.8 RELEASE**。当前�
 | Wi‑Fi / 蓝牙 | Intel AX200 |
 | 有线网卡 | Realtek RTL8111、RTL8125 |
 | 存储 | NVMe SSD |
-| SMBIOS | `iMacPro1,1` |
+| SMBIOS | `Macmini8,1`（Mac mini 2018） |
 | 验证系统 | macOS 26.7.1 / 25G241，Darwin 25.6.0 |
 
 ## 功能状态
 
 | 功能 | 本机验证情况 |
 | --- | --- |
-| OpenCore 引导 | 发布版已写入 SSD。107 个 EFI 文件回读、配置校验及 FAT32 复检通过，SSD 独立启动待重启验证 |
+| OpenCore 引导 | 2026-12-05 已从 SSD 独立启动，系统识别为 Mac mini（`Macmini8,1`）。107 个 EFI 文件回读、配置校验及 FAT32 复检通过 |
 | SD 测试启动 | 同一组 Kext 已从 OpenCore DEBUG 的 SD EFI 启动，16 个带可执行文件的 Kext 均与加载 UUID 一致 |
 | 图形启动菜单 | OpenCanopy / GoldenGate 已配置 |
 | 核显 | NootedRed v0.9.0 本机构建已确认加载。视频编码、像素回读和长期应用回归待验证 |
@@ -58,7 +58,7 @@ Morefine S500+ 的 macOS Tahoe EFI，基于 **OpenCore 1.0.8 RELEASE**。当前�
 ## 使用方法
 
 1. 备份现有 EFI。下载或克隆仓库，使用 [EFI/](EFI) 目录。
-2. 在 `EFI/OC/config.plist` 的 `PlatformInfo/Generic` 填写自己机器的 SystemSerialNumber、MLB、SystemUUID 和六字节 ROM。公开版已清除本机身份和 PVE 磁盘专用入口。
+2. 为 `Macmini8,1` 生成自己的 SMBIOS 身份，在 `EFI/OC/config.plist` 的 `PlatformInfo/Generic` 填写 SystemSerialNumber、MLB、SystemUUID 和六字节 ROM。公开版已清除本机独有的身份和 PVE 磁盘入口。
 3. 核对自己的硬件、USB 映射和内核补丁，用 OpenCore 1.0.8 的 `ocvalidate` 检查配置。图形配置保留原有 SIP 设置 `430A0000`，会放宽部分 SIP 保护。
 4. 先在备用 U 盘或 SD 卡启动验证，再更新 SSD。`Kernel/Add` 中使用 ForbiddenItlwm 和 BTLEAdvFixup，保留 IntelBluetoothFirmware 与 BlueToolFixup。
 5. 启动后用 `kmutil showloaded` 查看驱动。以实际 Wi‑Fi 连接、跨设备粘贴和文件传输结果验收连续互通功能。 [ForbiddenItlwm 安装说明](https://github.com/retropineaple/ForbiddenItlwm/blob/v0.7.0-beta.2/docs/INSTALL.md)

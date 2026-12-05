@@ -1,11 +1,12 @@
 {
-  "date": "2026-12-04",
-  "state": "SSD_RELEASE_WRITTEN_PENDING_REBOOT",
+  "date": "2026-12-05",
+  "state": "SSD_RELEASE_MACMINI_BOOT_VERIFIED",
   "system": {
     "macOS": "26.7.1",
     "build": "25G241",
     "Darwin": "25.6.0",
-    "gpu": "1002:15e7"
+    "gpu": "1002:15e7",
+    "smbios": "Macmini8,1"
   },
   "configuration": {
     "opencore": "1.0.8 RELEASE",
@@ -36,7 +37,7 @@
     "deployed_ssd_readback": true,
     "fat32_read_only_check_exit_code": 0,
     "public_ocvalidate": true,
-    "ssd_release_boot_verified": false,
+    "ssd_release_boot_verified": true,
     "sd_debug_boot_verified": true,
     "sd_matched_loaded_kext_binaries": 16,
     "sd_universal_clipboard_both_directions_verified": true,
