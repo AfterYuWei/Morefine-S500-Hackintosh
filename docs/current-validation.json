@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-05",
-  "state": "SSD_RELEASE_MACMINI_BOOT_VERIFIED",
+  "date": "2026-12-22",
+  "state": "IMACPRO_SD_BOOT_VERIFIED_SSD_PENDING_REBOOT",
   "system": {
     "macOS": "26.7.1",
     "build": "25G241",
     "Darwin": "25.6.0",
     "gpu": "1002:15e7",
-    "smbios": "Macmini8,1"
+    "smbios": "iMacPro1,1"
   },
   "configuration": {
     "opencore": "1.0.8 RELEASE",
@@ -19,29 +19,23 @@
     "PVE_machine_specific_entry": "omitted"
   },
   "NootedRed": {
-    "version": "0.9.0",
-    "upstream_release": "v0.9.0",
-    "upstream_commit": "89090e30a918b6fdeaaaad58c162bf18c99f91dc",
-    "uuid": "661A8418-0112-37A9-934C-E3EFD68D7AF8",
-    "sha256": "699042a80e372d50ffd12066a232c4ae00c1098e35b43497a3df03dd0b129571",
-    "source_archive_sha256": "c7f004e5db3a63d9f791f61c0e5e0616dd3aa507106f168fa97bb3815103332b",
-    "upstream_tarball_sha256": "5c9a847da5b290bb5fd8b8fbce9e4ad38766733b98835e998d7098517901d2f3"
+    "version": "1.0.0",
+    "upstream_release": "v1.0.0-pre-release.3",
+    "uuid": "2BB92292-77EB-37E4-9B75-D667D0463EC5",
+    "sha256": "063a773da220f20d78261680420a3fa357d569249cbb5a278902b9a5e2207b39",
+    "release_archive_sha256": "c4b8ae36867a599a18071b61f427b7a73e12c8c9d86cdce93c6c7aad99cdc68c",
+    "signing": "local ad-hoc"
   },
   "wireless": {
-    "ForbiddenItlwm": "0.7.0-beta.2",
-    "BTLEAdvFixup": "0.9.11",
-    "IntelBluetoothFirmware": "2.5.3",
+    "ForbiddenItlwm": "0.7.0-beta.4",
+    "BTLEAdvFixup": "0.9.13",
+    "IntelBluetoothFirmware": "2.5.4",
     "BlueToolFixup": "2.7.2"
   },
   "validation": {
     "deployed_ssd_readback": true,
-    "fat32_read_only_check_exit_code": 0,
     "public_ocvalidate": true,
-    "ssd_release_boot_verified": true,
-    "sd_debug_boot_verified": true,
-    "sd_matched_loaded_kext_binaries": 16,
-    "sd_universal_clipboard_both_directions_verified": true,
-    "sd_awdl_149_bidirectional_traffic_observed": true,
-    "sd_airdrop_file_transfer_verified": false
+    "ssd_release_boot_verified": false,
+    "sd_release_boot_verified": true
   }
 }

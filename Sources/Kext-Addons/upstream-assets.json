@@ -33,23 +33,23 @@
   },
   {
     "repository": "https://github.com/retropineaple/ForbiddenItlwm",
-    "tag": "v0.7.0-beta.2",
-    "asset": "ForbiddenItlwm-0.7.0-beta.2-Tahoe.zip",
-    "url": "https://github.com/retropineaple/ForbiddenItlwm/releases/download/v0.7.0-beta.2/ForbiddenItlwm-0.7.0-beta.2-Tahoe.zip",
-    "sha256": "b6fd53570ece5fc5d0399840f771130f6b5aa581ec756fa0e9660960daafdac8",
+    "tag": "v0.7.0-beta.4",
+    "asset": "ForbiddenItlwm-0.7.0-beta.4-Tahoe.zip",
+    "url": "https://github.com/retropineaple/ForbiddenItlwm/releases/download/v0.7.0-beta.4/ForbiddenItlwm-0.7.0-beta.4-Tahoe.zip",
+    "sha256": "62e6d50abc433e9ae453fc309e046ff63b8cce9452dada64915daddb5ce03fa8",
     "upstream_digest_verified": true,
-    "bundle": "ForbiddenItlwm.kext",
+    "bundle": "ForbiddenItlwm-0.7.0-beta.4.kext",
     "bundle_version": "0.7.0"
   },
   {
     "repository": "https://github.com/retropineaple/ForbiddenItlwm",
-    "tag": "v0.7.0-beta.2",
-    "asset": "BTLEAdvFixup-0.9.11-Tahoe.zip",
-    "url": "https://github.com/retropineaple/ForbiddenItlwm/releases/download/v0.7.0-beta.2/BTLEAdvFixup-0.9.11-Tahoe.zip",
-    "sha256": "1cf76cdcb99b85a60a8e9da6d946875385d094a2bd24ed777d097e997b8f0cd4",
+    "tag": "v0.7.0-beta.4",
+    "asset": "BTLEAdvFixup-0.9.13-Tahoe.zip",
+    "url": "https://github.com/retropineaple/ForbiddenItlwm/releases/download/v0.7.0-beta.4/BTLEAdvFixup-0.9.13-Tahoe.zip",
+    "sha256": "1dfa5d337fa7f2b1a4845e6417c2211a6c89f9a520cf970eabeb7b99d5baca62",
     "upstream_digest_verified": true,
-    "bundle": "BTLEAdvFixup.kext",
-    "bundle_version": "0.9.11"
+    "bundle": "BTLEAdvFixup-0.9.13.kext",
+    "bundle_version": "0.9.13"
   },
   {
     "repository": "https://github.com/acidanthera/BrcmPatchRAM",
@@ -80,63 +80,14 @@
     "bundle": "RyzenHV.kext",
     "bundle_version": "0.7.8",
     "build": "local"
-  },
-  {
-    "repository": "https://github.com/retropineaple/ForbiddenItlwm",
-    "tag": "v0.7.0-beta.2",
-    "asset": "ForbiddenItlwm-0.7.0-beta.2-Tahoe.zip",
-    "url": "https://github.com/retropineaple/ForbiddenItlwm/releases/download/v0.7.0-beta.2/ForbiddenItlwm-0.7.0-beta.2-Tahoe.zip",
-    "sha256": "b6fd53570ece5fc5d0399840f771130f6b5aa581ec756fa0e9660960daafdac8",
-    "upstream_digest_verified": true,
-    "bundle": "ForbiddenItlwm.kext",
-    "bundle_version": "0.7.0"
-  },
-  {
-    "repository": "https://github.com/retropineaple/ForbiddenItlwm",
-    "tag": "v0.7.0-beta.2",
-    "asset": "BTLEAdvFixup-0.9.11-Tahoe.zip",
-    "url": "https://github.com/retropineaple/ForbiddenItlwm/releases/download/v0.7.0-beta.2/BTLEAdvFixup-0.9.11-Tahoe.zip",
-    "sha256": "1cf76cdcb99b85a60a8e9da6d946875385d094a2bd24ed777d097e997b8f0cd4",
-    "upstream_digest_verified": true,
-    "bundle": "BTLEAdvFixup.kext",
-    "bundle_version": "0.9.11"
   },
   {
     "repository": "https://github.com/lshbluesky/IntelBluetoothFirmware",
-    "tag": "v2.5.3",
-    "asset": "IntelBluetooth-2.5.3-RELEASE.zip",
-    "release": "https://github.com/lshbluesky/IntelBluetoothFirmware/releases/tag/v2.5.3",
-    "sha256": "8ae1cad6edf39f524bf5a106b88a2ddfd27744c12612f631b451d4017ff8b70b",
-    "bundle": "IntelBluetoothFirmware.kext"
-  },
-  {
-    "repository": "https://github.com/acidanthera/BrcmPatchRAM",
-    "tag": "2.7.2",
-    "asset": "BrcmPatchRAM-2.7.2-RELEASE.zip",
-    "release": "https://github.com/acidanthera/BrcmPatchRAM/releases/tag/2.7.2",
-    "sha256": "e1c1c55347526d031a8ae2fdd1f52efa3019161e497fb38e1cfa809752f8af21",
-    "bundle": "BlueToolFixup.kext"
-  },
-  {
-    "repository": "https://github.com/Mieze/RTL8111_driver_for_OS_X",
-    "tag": "v3.0.0",
-    "release": "https://github.com/Mieze/RTL8111_driver_for_OS_X/releases/tag/v3.0.0",
-    "sha256": "a0f2e64ac3c76e2d416ff88f35a197ce229e74ea78e968631a736a43b4d8231c",
-    "bundle": "RealtekRTL8111-3.0.0.kext"
-  },
-  {
-    "repository": "https://github.com/Mieze/LucyRTL8125Ethernet",
-    "tag": "v1.2.4",
-    "release": "https://github.com/Mieze/LucyRTL8125Ethernet/releases/tag/v1.2.4",
-    "sha256": "a4e24a0246fff0bc059be4b832b7e4c800261364868632df2f38a2bf998e3956",
-    "bundle": "LucyRTL8125Ethernet-1.2.4.kext"
-  },
-  {
-    "repository": "https://github.com/OverlordDev/ryzen-hypervisor.framework",
-    "source": "https://github.com/OverlordDev/ryzen-hypervisor.framework/pull/12/commits/031cb540965d2d638e2b1a5877a68e1e63620d60",
-    "commit": "031cb540965d2d638e2b1a5877a68e1e63620d60",
-    "bundle": "RyzenHV.kext",
-    "bundle_version": "0.7.8",
-    "build": "local"
+    "tag": "v2.5.4",
+    "asset": "IntelBluetooth-2.5.4-RELEASE.zip",
+    "release": "https://github.com/lshbluesky/IntelBluetoothFirmware/releases/tag/v2.5.4",
+    "sha256": "5932a8d6da3b5dbdaeba9431a3062e0b04ce98d2e48c3002c574691b7ca726c5",
+    "bundle": "IntelBluetoothFirmware-2.5.4.kext",
+    "upstream_digest_verified": true
   }
 ]

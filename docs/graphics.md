@@ -1,10 +1,14 @@
 # 图形适配
 
-## 当前 v0.9.0 构建
+## 当前核显驱动
 
-EFI 中的 NootedRed 取自 steve12311/NootedRed v0.9.0 提交 `89090e3`，使用本地 x86_64 构建。`-NRedDisplayFix` 启用原生 RB+ 双源混合和 OpenGL/Metal 拓扑修正，`-NRedVideoFix` 启用上游 VCN 与 VP9 路径。当前 EFI 使用 NootedRed 内置图形修补。 [正式版发布说明](https://github.com/steve12311/NootedRed/releases/tag/v0.9.0)
+当前 EFI 使用 [NootedRed v1.0.0-pre-release.3](https://github.com/steve12311/NootedRed/releases/tag/v1.0.0-pre-release.3) 的 RELEASE 构建，经本地 ad-hoc 签名。发布包与签名后二进制的 SHA-256 见 [验证摘要](current-validation.json)。配置保留 `-NRedDisplayFix` 和 `-NRedVideoFix`。
 
-macOS 26.7.1 (`25G241`) 上，SD 会话加载了预期的 NootedRed UUID `661A8418-0112-37A9-934C-E3EFD68D7AF8`。同一二进制已写入 SSD 的 RELEASE EFI。2026-12-05 从 SSD 独立启动后，系统识别到 AMD Radeon RX Renoir Graphics（2 GB）。实际视频编码、像素回读和长期应用回归待验证。 [构建来源](../Sources) · [当前验证摘要](current-validation.json)
+## 历史 v0.9.0 构建
+
+EFI 中的 NootedRed 取自 steve12311/NootedRed v0.9.0 提交 `89090e3`，使用本地 x86_64 构建。`-NRedDisplayFix` 启用原生 RB+ 双源混合和 OpenGL/Metal 拓扑修正，`-NRedVideoFix` 启用上游 VCN 与 VP9 路径。当时的 EFI 使用 NootedRed 内置图形修补。 [正式版发布说明](https://github.com/steve12311/NootedRed/releases/tag/v0.9.0)
+
+macOS 26.7.1 (`25G241`) 上，SD 会话加载了预期的 NootedRed UUID `661A8418-0112-37A9-934C-E3EFD68D7AF8`。同一二进制已写入 SSD 的 RELEASE EFI。2026-12-05 从 SSD 独立启动后，系统识别到 AMD Radeon RX Renoir Graphics（2 GB）。实际视频编码、像素回读和长期应用回归待验证。 [构建来源](../Sources)
 
 ## pre15 历史配置
 

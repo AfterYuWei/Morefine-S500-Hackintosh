@@ -401,9 +401,9 @@
 				<key>Arch</key>
 				<string>x86_64</string>
 				<key>BundlePath</key>
-				<string>NootedRed-v090-Tahoe.kext</string>
+				<string>NootedRed-100pre3.kext</string>
 				<key>Comment</key>
-				<string>NootedRed v0.9.0 (89090e3); DisplayFix and VideoFix</string>
+				<string>NootedRed 1.0.0-pre.3 (steve12311) DisplayFix VideoFix</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
@@ -491,9 +491,9 @@
 				<key>Arch</key>
 				<string>x86_64</string>
 				<key>BundlePath</key>
-				<string>IntelBluetoothFirmware.kext</string>
+				<string>IntelBluetoothFirmware-2.5.4.kext</string>
 				<key>Comment</key>
-				<string>IntelBluetoothFirmware.kext 2.5.3 RELEASE (lshbluesky)</string>
+				<string>IntelBluetoothFirmware 2.5.4 Tahoe</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
@@ -527,9 +527,9 @@
 				<key>Arch</key>
 				<string>x86_64</string>
 				<key>BundlePath</key>
-				<string>BTLEAdvFixup.kext</string>
+				<string>BTLEAdvFixup-0.9.13.kext</string>
 				<key>Comment</key>
-				<string>BTLEAdvFixup v0.7.0-beta.2 (Tahoe test EFI)</string>
+				<string>BTLEAdvFixup 0.9.13 Tahoe</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
@@ -545,9 +545,9 @@
 				<key>Arch</key>
 				<string>x86_64</string>
 				<key>BundlePath</key>
-				<string>ForbiddenItlwm.kext</string>
+				<string>ForbiddenItlwm-0.7.0-beta.4.kext</string>
 				<key>Comment</key>
-				<string>ForbiddenItlwm v0.7.0-beta.2 (Tahoe test EFI)</string>
+				<string>ForbiddenItlwm 0.7.0-beta.4 Tahoe</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
@@ -1364,7 +1364,7 @@
 				AAAAAAAAAAAAAAAAAAA=
 				</data>
 				<key>boot-args</key>
-				<string>-no_compat_check revpatch=cpuname,sbvmm -amfipassbeta -NRedDisplayFix -NRedVideoFix rhv_enable_svm=1 rhv_hv=1 rhv_selftest=1 -btleadv</string>
+				<string>-no_compat_check revpatch=cpuname,sbvmm -amfipassbeta -NRedDisplayFix -NRedVideoFix rhv_enable_svm=1 rhv_hv=1 rhv_selftest=1 -btleadv keepsyms=1</string>
 				<key>csr-active-config</key>
 				<data>
 				QwoAAA==
@@ -1423,7 +1423,7 @@
 			<key>SystemMemoryStatus</key>
 			<string>Auto</string>
 			<key>SystemProductName</key>
-			<string>Macmini8,1</string>
+			<string>iMacPro1,1</string>
 			<key>SystemSerialNumber</key>
 			<string></string>
 			<key>SystemUUID</key>
