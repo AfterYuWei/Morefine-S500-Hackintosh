@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-22",
-  "state": "IMACPRO_SD_BOOT_VERIFIED_SSD_PENDING_REBOOT",
+  "date": "2026-12-23",
+  "state": "REMOVE_CPUNAME_AND_DEBUG_ARGS_PENDING_SSD_DEPLOY",
   "system": {
     "macOS": "26.7.1",
     "build": "25G241",
@@ -33,7 +33,7 @@
     "BlueToolFixup": "2.7.2"
   },
   "validation": {
-    "deployed_ssd_readback": true,
+    "deployed_ssd_readback": false,
     "public_ocvalidate": true,
     "ssd_release_boot_verified": false,
     "sd_release_boot_verified": true

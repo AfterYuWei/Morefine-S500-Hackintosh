@@ -19,7 +19,7 @@ Morefine S500+ 的 macOS Tahoe EFI，基于 **OpenCore 1.0.8 RELEASE**。当前�
 
 | 功能 | 本机验证情况 |
 | --- | --- |
-| OpenCore 引导 | 2026-12-22 恢复 iMacPro1,1。SSD 的 107 个 EFI 文件已回读，配置校验通过，独立启动待验证 |
+| OpenCore 引导 | 2026-12-23 移除 `cpuname` 与调试启动参数以规避 macOS 26.7.5 APFS 密封卷哈希校验失败；`ocvalidate` 校验通过，待写入 SSD 并重启验证 |
 | SD 备用启动 | 已用相同机型和驱动启动 macOS 26.7.1。备用卡保留独立启动入口 |
 | 核显 | NootedRed 1.0.0 预发布版，启用 DisplayFix 和 VideoFix |
 | 无线与蓝牙 | 已更新 AX200 驱动，当前版本的连续互通和隔空投送待复测 |
@@ -47,7 +47,7 @@ Morefine S500+ 的 macOS Tahoe EFI，基于 **OpenCore 1.0.8 RELEASE**。当前�
 | VirtualSMC | 1.3.8 | SMC 兼容 |
 | NootedRed | v1.0.0-pre-release.3 | AMD 核显、DisplayFix 与 VideoFix |
 | AMFIPass | 1.4.1 | Tahoe 签名兼容 |
-| RestrictEvents | 1.1.6 | 系统兼容与 CPU 名称配置 |
+| RestrictEvents | 1.1.6 | 系统兼容与 OTA 更新支持（`revpatch=sbvmm`，已移除 `cpuname`） |
 | AppleMCEReporterDisabler | 1.2 | AMD 平台兼容 |
 | ForbiddenItlwm | 0.7.0-beta.4 | AX200 Wi‑Fi 与 AWDL |
 | BTLEAdvFixup | 0.9.13 | Intel 低功耗蓝牙广播 |

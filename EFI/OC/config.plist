@@ -2,14 +2,6 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>#WARNING - 1</key>
-	<string>This is just a sample. Do NOT try loading it.</string>
-	<key>#WARNING - 2</key>
-	<string>Ensure you understand EVERY field before booting.</string>
-	<key>#WARNING - 3</key>
-	<string>In most cases recommended to use Sample.plist</string>
-	<key>#WARNING - 4</key>
-	<string>Use SampleCustom.plist only for special cases.</string>
 	<key>ACPI</key>
 	<dict>
 		<key>Add</key>
@@ -313,7 +305,7 @@
 				<key>BundlePath</key>
 				<string>RestrictEvents.kext</string>
 				<key>Comment</key>
-				<string>CPU name display for AMD Ryzen 7 5825U</string>
+				<string>SBVMM for OTA updates</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
@@ -896,7 +888,7 @@
 				<key>Arch</key>
 				<string>x86_64</string>
 				<key>Base</key>
-				<string>_cpuid_set_info </string>
+				<string>_cpuid_set_info</string>
 				<key>Comment</key>
 				<string>algrey | _cpuid_set_cpufamily | Force CPUFAMILY_INTEL_PENRYN | 11.3+</string>
 				<key>Count</key>
@@ -1342,17 +1334,6 @@
 	<dict>
 		<key>Add</key>
 		<dict>
-			<key>4D1FDA02-38C7-4A6A-9CC6-4BCCA8B30102</key>
-			<dict>
-				<key>revblock</key>
-				<string>none</string>
-				<key>revcpu</key>
-				<integer>1</integer>
-				<key>revcpuname</key>
-				<string>AMD Ryzen 7 5825U</string>
-				<key>revpatch</key>
-				<string>cpuname</string>
-			</dict>
 			<key>7C436110-AB2A-4BBB-A880-FE41995C9F82</key>
 			<dict>
 				<key>bluetoothExternalDongleFailed</key>
@@ -1364,7 +1345,7 @@
 				AAAAAAAAAAAAAAAAAAA=
 				</data>
 				<key>boot-args</key>
-				<string>-no_compat_check revpatch=cpuname,sbvmm -amfipassbeta -NRedDisplayFix -NRedVideoFix rhv_enable_svm=1 rhv_hv=1 rhv_selftest=1 -btleadv keepsyms=1</string>
+				<string>-no_compat_check revpatch=sbvmm -amfipassbeta -NRedDisplayFix -NRedVideoFix rhv_enable_svm=1 rhv_hv=1 -btleadv</string>
 				<key>csr-active-config</key>
 				<data>
 				QwoAAA==
